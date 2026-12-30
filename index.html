@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F5C5C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="GuruSpeak" />
+  <meta name="description" content="Spoken English for Telugu-speaking K-12 teachers. Offline-first phrasebook, daily lessons, role-play, speaking practice, and AI coach." />
+  <title>GuruSpeak • గురు స్పీక్ — Spoken English for Telugu Teachers</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%230F5C5C'/%3E%3Cpath d='M32 26 H76 C82 26 86 30 86 36 V62 C86 68 82 72 76 72 H54 L38 84 V72 H32 C26 72 22 68 22 62 V36 C22 30 26 26 32 26 Z' fill='%23FAF8F4'/%3E%3Cpath d='M35 41 C41 38 49 39 54 43 C59 39 67 38 73 41 V61 C67 58 59 59 54 63 C49 59 41 58 35 61 Z' fill='%23D96B27'/%3E%3Crect x='52.5' y='43' width='3' height='20' fill='%23FAF8F4'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    :root {
+      --teal: #0F5C5C;
+      --teal-light: #1E7E7E;
+      --teal-soft: #D7F0EC;
+      --teal-ink: #063232;
+      --marigold: #D96B27;
+      --marigold-soft: #FDEBD9;
+      --indigo: #3B4F9E;
+      --indigo-soft: #E4E9FA;
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-alt: #F2EEE6;
+      --border: #E5DFD3;
+      --ink: #1D2625;
+      --muted: #5A6866;
+      --success: #1F7A4A;
+      --success-soft: #DDF3E6;
+      --warning: #9C5D00;
+      --warning-soft: #FFF1D6;
+      --error: #B3261E;
+      --error-soft: #FCE8E6;
+      --radius: 20px;
+      --radius-sm: 14px;
+      --shadow: 0 2px 10px rgba(15, 92, 92, 0.06);
+      --nav-h: 68px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Nirmala UI", "Noto Sans Telugu", "Gautami", "Kohinoor Telugu", Roboto, Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100%;
+    }
+
+    .app-shell {
+      max-width: 820px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding-bottom: calc(var(--nav-h) + 22px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    @media (min-width: 960px) {
+      .app-shell {
+        max-width: 1060px;
+        padding-left: 220px;
+        padding-bottom: 36px;
+      }
+    }
+
+    .screen {
+      padding: 16px;
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (min-width: 960px) {
+      .screen { padding: 26px 28px; }
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, p { margin: 0; }
+    .eyebrow { font-size: 13px; font-weight: 700; color: var(--teal); letter-spacing: 0.2px; }
+    .page-title { font-size: 24px; font-weight: 800; color: var(--ink); line-height: 1.28; }
+    .section-title { font-size: 16px; font-weight: 700; color: var(--ink); margin: 18px 0 10px; }
+    .muted { color: var(--muted); font-size: 14px; }
+    .te { line-height: 1.6; }
+
+    /* Header row */
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons & Pills */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+    }
+    .icon-btn:hover { background: var(--surface-alt); }
+
+    .toggle-pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--surface-alt);
+      color: var(--muted);
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .toggle-pill.on {
+      background: var(--teal-soft);
+      color: var(--teal);
+      border-color: rgba(15,92,92,0.18);
+    }
+
+    .install-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--indigo-soft);
+      border: 1px solid rgba(59,79,158,0.25);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .install-banner.show { display: flex; }
+    .install-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--indigo);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .pill-btn {
+      flex: 1 1 auto;
+      min-width: 82px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform 0.1s ease;
+    }
+    .pill-btn:active { transform: scale(0.97); }
+    .pill-teal { background: var(--teal-soft); color: var(--teal); }
+    .pill-neutral { background: var(--surface-alt); color: var(--ink); }
+    .pill-warm { background: var(--marigold-soft); color: var(--marigold); }
+    .pill-indigo { background: var(--indigo-soft); color: var(--indigo); }
+
+    .primary-btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: var(--teal);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+    .primary-btn:hover { background: var(--teal-light); }
+    .outline-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .danger-btn {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 14px;
+      background: var(--error);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card + .card { margin-top: 12px; }
+    .card.speaking { border: 2px solid var(--teal); }
+    .card.done { border-color: rgba(31,122,74,0.45); }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-light) 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 8px 24px rgba(15,92,92,0.18);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .hero-xp { font-size: 30px; font-weight: 800; line-height: 1.15; margin-top: 2px; }
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.18);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.24);
+      margin: 14px 0 12px;
+      overflow: hidden;
+    }
+    .progress-track.teal { background: var(--teal-soft); height: 8px; margin: 10px 0 6px; }
+    .progress-track.warm { background: var(--marigold-soft); height: 7px; margin: 10px 0; }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #FFBA6B;
+      transition: width 0.35s ease;
+    }
+    .progress-track.teal .progress-fill { background: var(--teal); }
+    .progress-track.warm .progress-fill { background: var(--marigold); }
+    .hero-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      opacity: 0.92;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .stat-tile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 16px;
+    }
+    .stat-tile.warm { background: var(--marigold-soft); }
+    .stat-tile.indigo { background: var(--indigo-soft); }
+    .stat-icon {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.85);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .stat-val { font-size: 18px; font-weight: 800; line-height: 1.1; }
+    .stat-lbl { font-size: 12px; color: var(--muted); }
+
+    .quick-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      text-align: left;
+      width: 100%;
+      box-shadow: var(--shadow);
+      transition: transform 0.1s ease, border-color 0.15s ease;
+    }
+    .quick-tile:hover { border-color: var(--teal); }
+    .quick-tile:active { transform: scale(0.98); }
+    .quick-icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+    }
+    .quick-title { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .quick-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Horizontal scroll rows */
+    .h-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: none;
+    }
+    .h-scroll::-webkit-scrollbar { display: none; }
+
+    .cat-card {
+      flex: 0 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 14px;
+      text-align: left;
+      min-width: 148px;
+    }
+    .cat-card:hover { border-color: var(--teal); }
+    .cat-name { font-size: 15px; font-weight: 700; color: var(--teal); }
+    .cat-te { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .cat-count { font-size: 12px; color: var(--marigold); font-weight: 600; margin-top: 5px; }
+
+    /* Chips & Tags */
+    .chip {
+      flex: 0 0 auto;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .chip.active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .chip.warm {
+      background: var(--marigold-soft);
+      border-color: rgba(217,107,39,0.3);
+      color: var(--marigold);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 8px;
+    }
+    .tag-teal { background: var(--teal-soft); color: var(--teal); }
+    .tag-gray { background: var(--surface-alt); color: var(--muted); }
+    .tag-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .tag-green { background: var(--success-soft); color: var(--success); }
+    .tag-red { background: var(--error-soft); color: var(--error); }
+    .tag-amber { background: var(--warning-soft); color: var(--warning); }
+
+    /* Phrase card details */
+    .phrase-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .phrase-en { font-size: 18px; font-weight: 700; color: var(--ink); margin-top: 10px; line-height: 1.38; }
+    .phrase-stress { font-size: 13px; font-style: italic; color: var(--teal); margin-top: 4px; }
+    .te-box {
+      background: #F8F5EE;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+    .te-meaning { font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.6; }
+    .te-pron { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+    .avoid-box {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    /* Inputs */
+    .search-wrap {
+      position: relative;
+      margin: 10px 0;
+    }
+    .search-wrap svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+    input[type="text"], input[type="password"], textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 15px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input:focus, textarea:focus { border-color: var(--teal); }
+    .search-input { padding-left: 40px !important; }
+
+    /* List items (Lessons & RolePlay) */
+    .list-card {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 10px;
+    }
+    .list-card.done { border-color: rgba(31,122,74,0.45); }
+    .list-card:hover { border-color: var(--teal); }
+    .circle-badge {
+      width: 46px; height: 46px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px;
+      flex-shrink: 0;
+    }
+    .list-body { flex: 1; min-width: 0; }
+    .list-title { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .list-te { font-size: 13px; color: var(--teal); }
+    .list-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Runner headers & options */
+    .runner-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .option-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 10px;
+      font-size: 15px;
+      transition: border-color 0.15s ease;
+    }
+    .option-card:hover:not(:disabled) { border-color: var(--teal); }
+    .option-card.opt-correct { background: var(--success-soft); border-color: var(--success); }
+    .option-card.opt-warn { background: var(--warning-soft); border-color: var(--warning); }
+    .option-card.opt-wrong { background: var(--error-soft); border-color: var(--error); }
+    .option-card.opt-hint { background: rgba(221,243,230,0.55); border-color: rgba(31,122,74,0.6); }
+
+    .feedback-box {
+      border-radius: 16px;
+      padding: 14px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    .feedback-box.good { background: var(--success-soft); color: var(--ink); }
+    .feedback-box.warm { background: var(--marigold-soft); color: var(--ink); }
+    .feedback-box.teal { background: var(--teal-soft); color: var(--ink); }
+    .feedback-box.indigo { background: var(--indigo-soft); color: var(--ink); }
+
+    .celebration {
+      text-align: center;
+      padding: 28px 16px;
+    }
+    .big-icon {
+      width: 82px; height: 82px; border-radius: 50%;
+      margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Tabs (AI Coach) */
+    .tabs {
+      display: flex;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 11px 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 2.5px solid transparent;
+      margin-bottom: -1.5px;
+    }
+    .tab-btn.active {
+      color: var(--teal);
+      border-bottom-color: var(--teal);
+    }
+
+    /* Chat bubbles */
+    .chat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 280px;
+      max-height: calc(100vh - 300px);
+      overflow-y: auto;
+      padding: 4px 2px 12px;
+    }
+    .bubble {
+      max-width: 86%;
+      padding: 12px 14px;
+      border-radius: 18px;
+      font-size: 14.5px;
+      line-height: 1.5;
+    }
+    .bubble.user {
+      align-self: flex-end;
+      background: var(--teal);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .bubble.tutor {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      border-bottom-left-radius: 4px;
+    }
+    .chat-composer {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .send-btn {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: var(--teal); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Bottom Navigation (Mobile) & Sidebar (Desktop) */
+    .nav-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 40;
+    }
+    .nav-brand { display: none; }
+    .nav-btn {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 4px;
+    }
+    .nav-icon-wrap {
+      width: 52px; height: 30px; border-radius: 999px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s ease;
+    }
+    .nav-btn.active { color: var(--teal); font-weight: 700; }
+    .nav-btn.active .nav-icon-wrap { background: var(--teal-soft); }
+
+    @media (min-width: 960px) {
+      .nav-bar {
+        top: 0; bottom: 0; right: auto;
+        width: 220px;
+        height: 100vh;
+        border-top: none;
+        border-right: 1px solid var(--border);
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding: 20px 14px;
+        gap: 6px;
+      }
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 6px 10px 18px;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 10px;
+      }
+      .nav-brand-dot {
+        width: 36px; height: 36px; border-radius: 10px;
+        background: var(--teal);
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; font-weight: 800; font-size: 16px;
+      }
+      .nav-btn {
+        flex: 0 0 auto;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        font-size: 14px;
+      }
+      .nav-icon-wrap { width: 28px; height: 28px; background: transparent !important; }
+      .nav-btn.active { background: var(--teal-soft); color: var(--teal); }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(29,38,37,0.45);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+      padding: 0;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; padding: 20px; }
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 24px 24px 0 0;
+      padding: 20px 20px 28px;
+      box-shadow: 0 -6px 32px rgba(0,0,0,0.16);
+      animation: slideUp 0.2s ease;
+    }
+    @media (min-width: 640px) {
+      .modal-sheet { border-radius: 24px; }
+    }
+    @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .mic-circle {
+      width: 82px; height: 82px; border-radius: 50%;
+      background: var(--marigold);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      margin: 18px auto 10px;
+      box-shadow: 0 6px 18px rgba(217,107,39,0.28);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .mic-circle.listening {
+      background: var(--error);
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(179,38,30,0.45); }
+      50% { box-shadow: 0 0 0 14px rgba(179,38,30,0); }
+    }
+
+    .word-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .wchip {
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .wchip.ok { background: #C8EBD7; color: var(--success); }
+    .wchip.miss { background: #F9D7D4; color: var(--error); }
+
+    .field-group { margin: 14px 0; }
+    .field-label { display: block; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+    .switch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--teal); }
+    .divider { height: 1px; background: var(--border); margin: 14px 0; }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    .toast.show { display: block; }
+
+    .cheat-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 8px;
+    }
+    .cheat-card:hover { border-color: var(--teal); }
+    .empty-state { text-align: center; padding: 48px 20px; color: var(--muted); }
+    .note-box {
+      background: #F8F5EE;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Navigation -->
+    <nav class="nav-bar" aria-label="Primary navigation">
+      <div class="nav-brand">
+        <div class="nav-brand-dot">G</div>
+        <div>
+          <div style="font-weight:800;font-size:15px;color:var(--ink);">GuruSpeak</div>
+          <div style="font-size:12px;color:var(--teal);">గురు స్పీక్</div>
+        </div>
+      </div>
+      <button class="nav-btn active" data-tab="home">
+        <span class="nav-icon-wrap" data-icon="home"></span><span>Home</span>
+      </button>
+      <button class="nav-btn" data-tab="phrases">
+        <span class="nav-icon-wrap" data-icon="book"></span><span>Phrases</span>
+      </button>
+      <button class="nav-btn" data-tab="lessons">
+        <span class="nav-icon-wrap" data-icon="lesson"></span><span>Lessons</span>
+      </button>
+      <button class="nav-btn" data-tab="roleplay">
+        <span class="nav-icon-wrap" data-icon="roleplay"></span><span>Role-Play</span>
+      </button>
+      <button class="nav-btn" data-tab="coach">
+        <span class="nav-icon-wrap" data-icon="sparkle"></span><span>AI Coach</span>
+      </button>
+    </nav>
+
+    <!-- Screens -->
+    <main>
+      <section id="screen-home" class="screen active"></section>
+      <section id="screen-phrases" class="screen"></section>
+      <section id="screen-lessons" class="screen"></section>
+      <section id="screen-roleplay" class="screen"></section>
+      <section id="screen-coach" class="screen"></section>
+    </main>
+  </div>
+
+  <!-- Speaking Practice Modal -->
+  <div id="speak-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="speak-title">
+    <div class="modal-sheet" id="speak-modal-body"></div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-sheet" id="settings-modal-body"></div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    /* ── ICONS (Inline crisp SVGs — zero external requests) ── */
+    const ICONS = {
+      home: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L3 10h2.5v10h5v-6h3v6h5V10H21z"/></svg>`,
+      book: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2zm0 2v12h12V6H6zm2 3h8v2H8V9zm0 4h6v2H8v-2z"/></svg>`,
+      lesson: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3L2 8.5 12 14l10-5.5L12 3zM6 12.5v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5l-6 3.3-6-3.3z"/></svg>`,
+      roleplay: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h11a2 2 0 012 2v6a2 2 0 01-2 2H9l-4 3v-3H4a2 2 0 01-2-2V6a2 2 0 012-2zm15 5h1a2 2 0 012 2v6a2 2 0 01-2 2h-1v3l-4-3h-4a2 2 0 01-2-2v-1h6a4 4 0 004-4V9z"/></svg>`,
+      sparkle: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>`,
+      speaker: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>`,
+      slow: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 18a8 8 0 110-16 8 8 0 010 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7V7z"/></svg>`,
+      mic: `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg>`,
+      micLg: `<svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 003-3V5a3 3 0 00-6 0v6a3 3 0 003 3zm5-3a5 5 0 01-10 0H5a7 7 0 006 6.92V21h2v-3.08A7 7 0 0019 11h-2z"/></svg>`,
+      bookmark: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/></svg>`,
+      bookmarkFill: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17 3H7a2 2 0 00-2 2v16l7-3 7 3V5a2 2 0 00-2-2z"/></svg>`,
+      settings: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 00.12-.61l-1.92-3.32a.5.5 0 00-.59-.22l-2.39.96a7.02 7.02 0 00-1.62-.94l-.36-2.54a.48.48 0 00-.48-.41h-3.84a.48.48 0 00-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.5.5 0 00-.59.22L2.74 8.87a.48.48 0 00.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.5.5 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 00-.12-.61l-2.01-1.58zM12 15.6a3.6 3.6 0 110-7.2 3.6 3.6 0 010 7.2z"/></svg>`,
+      search: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0a4.5 4.5 0 110-9 4.5 4.5 0 010 9z"/></svg>`,
+      back: `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>`,
+      close: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>`,
+      check: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`,
+      flame: `<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67z"/></svg>`,
+      trophy: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5a2 2 0 00-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0011 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 003.61-2.96C19.08 12.63 21 10.55 21 8V7a2 2 0 00-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>`,
+      trophyLg: `<svg width="42" height="42" viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5a2 2 0 00-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0011 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 003.61-2.96C19.08 12.63 21 10.55 21 8V7a2 2 0 00-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>`,
+      play: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>`,
+      send: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>`
+    };
+
+    /* ── DATA ── */
+    const CATEGORIES = {
+      GREETINGS:    { key: "GREETINGS",    short: "Greetings",    title: "Greetings & Routines",    te: "శుభాకాంక్షలు & దినచర్య" },
+      INSTRUCTIONS: { key: "INSTRUCTIONS", short: "Instructions", title: "Giving Instructions",     te: "సూచనలు ఇవ్వడం" },
+      PRAISE:       { key: "PRAISE",       short: "Praise",       title: "Praise & Encouragement",  te: "ప్రశంసలు & ప్రోత్సాహం" },
+      DISCIPLINE:   { key: "DISCIPLINE",   short: "Discipline",   title: "Discipline & Management", te: "క్రమశిక్షణ & నియంత్రణ" },
+      QUESTIONS:    { key: "QUESTIONS",    short: "Q&A",          title: "Q&A & Understanding",     te: "ప్రశ్నలు & అవగాహన" },
+      ASSESSMENT:   { key: "ASSESSMENT",   short: "Exams",        title: "Homework & Exams",        te: "హోమ్‌వర్క్ & పరీక్షలు" },
+      PARENTS:      { key: "PARENTS",      short: "Parents",      title: "Parent-Teacher Meetings", te: "తల్లిదండ్రుల సమావేశం" },
+      SAFETY:       { key: "SAFETY",       short: "Care",         title: "Attendance & Care",       te: "హాజరు & సంరక్షణ" },
+      TENSES:       { key: "TENSES",       short: "Tenses",       title: "Tenses for Classrooms",   te: "కాలాలు (Tenses)" },
+      QUESTIONING:  { key: "QUESTIONING",  short: "Questioning",  title: "Questioning Skills",      te: "ప్రశ్నించే కళ" },
+      CONJUNCTIONS: { key: "CONJUNCTIONS", short: "Connectors",   title: "Conjunctions & Linking",  te: "సంయోజకాలు (Conjunctions)" }
+    };
+
+    const PHRASES = [
+      // Greetings
+      { id:"gr_1", cat:"GREETINGS", grade:"ALL", en:"Good morning, everyone! Please take your seats.", te:"అందరికీ శుభోదయం! దయచేసి మీ సీట్లలో కూర్చోండి.", pr:"గుడ్ మార్నింగ్, ఎవ్రీవన్! ప్లీజ్ టేక్ యువర్ సీట్స్.", st:"Good MOR-ning, EV-ry-one! Please TAKE your SEATS.", av:"Avoid: 'Sit down fast, all of you.'" },
+      { id:"gr_2", cat:"GREETINGS", grade:"ALL", en:"How are you all doing today?", te:"ఈరోజు మీరందరూ ఎలా ఉన్నారు?", pr:"హౌ ఆర్ యూ ఆల్ డూయింగ్ టుడే?", st:"How ARE you all DO-ing to-DAY?", av:"Smile warmly while asking." },
+      { id:"gr_3", cat:"GREETINGS", grade:"1–5", en:"Let's start our class with a big smile!", te:"మన తరగతిని ఒక పెద్ద చిరునవ్వుతో మొదలుపెడదాం!", pr:"లెట్స్ స్టార్ట్ అవర్ క్లాస్ విత్ ఎ బిగ్ స్మైల్!", st:"Let's START our CLASS with a BIG SMILE!" },
+      { id:"gr_4", cat:"GREETINGS", grade:"ALL", en:"Before we begin, let's quickly recall what we learned yesterday.", te:"మనం మొదలుపెట్టే ముందు, నిన్న నేర్చుకున్నది త్వరగా గుర్తుచేసుకుందాం.", pr:"బిఫోర్ వి బిగిన్, లెట్స్ క్విక్లీ రీకాల్ వాట్ వి లెర్న్డ్ యెస్టర్‌డే.", st:"Be-FORE we be-GIN, let's QUICK-ly re-CALL yesterday.", av:"Avoid: 'Remember yesterday class what I told?'" },
+      { id:"gr_5", cat:"GREETINGS", grade:"ALL", en:"That's all for today. Pack your bags neatly.", te:"ఈరోజుకి ఇంతే. మీ బ్యాగ్‌లు చక్కగా సర్దుకోండి.", pr:"ద్యాట్స్ ఆల్ ఫర్ టుడే. ప్యాక్ యువర్ బ్యాగ్స్ నీట్లీ.", st:"That's ALL for to-DAY. PACK your BAGS NEAT-ly." },
+      { id:"gr_6", cat:"GREETINGS", grade:"ALL", en:"Have a wonderful evening! See you tomorrow.", te:"మంచి సాయంత్రం గడపండి! రేపు కలుద్దాం.", pr:"హావ్ ఎ వండర్‌ఫుల్ ఈవెనింగ్! సీ యూ టుమారో.", st:"Have a WON-der-ful EVE-ning! See you to-MOR-row." },
+      // Instructions
+      { id:"in_1", cat:"INSTRUCTIONS", grade:"ALL", en:"Please open your textbook to page forty-two.", te:"దయచేసి మీ పాఠ్యపుస్తకంలో 42వ పేజీ తెరవండి.", pr:"ప్లీజ్ ఓపెన్ యువర్ టెక్స్ట్‌బుక్ టు పేజ్ ఫార్టీ-టూ.", st:"Please O-pen your TEXT-book to PAGE for-ty-TWO.", av:"Avoid: 'Open page number 42.'" },
+      { id:"in_2", cat:"INSTRUCTIONS", grade:"ALL", en:"Eyes on the board, please. Watch carefully.", te:"దయచేసి బోర్డ్ వైపు చూడండి. జాగ్రత్తగా గమనించండి.", pr:"ఐస్ ఆన్ ది బోర్డ్, ప్లీజ్. వాచ్ కేర్‌ఫుల్లీ.", st:"EYES on the BOARD, please. Watch CARE-ful-ly." },
+      { id:"in_3", cat:"INSTRUCTIONS", grade:"1–5", en:"Copy this neatly into your notebook.", te:"దీనిని మీ నోట్‌బుక్‌లో అందంగా రాసుకోండి.", pr:"కాపీ దిస్ నీట్లీ ఇంటు యువర్ నోట్‌బుక్.", st:"CO-py this NEAT-ly into your NOTE-book." },
+      { id:"in_4", cat:"INSTRUCTIONS", grade:"ALL", en:"Please repeat that after me.", te:"దయచేసి నా తర్వాత దీనిని మళ్ళీ చెప్పండి.", pr:"ప్లీజ్ రిపీట్ ద్యాట్ ఆఫ్టర్ మీ.", st:"Please re-PEAT that AF-ter me.", av:"Avoid: 'Repeat it again.' ('Repeat' already means say again!)" },
+      { id:"in_5", cat:"INSTRUCTIONS", grade:"6–12", en:"Form groups of four and discuss this question for five minutes.", te:"నలుగురి చొప్పున గుంపులుగా ఏర్పడి ఈ ప్రశ్నపై ఐదు నిమిషాలు చర్చించండి.", pr:"ఫార్మ్ గ్రూప్స్ ఆఫ్ ఫోర్ అండ్ డిస్కస్ దిస్ క్వశ్చన్ ఫర్ ఫైవ్ మినిట్స్.", st:"Form GROUPS of FOUR and dis-CUSS for FIVE min-utes." },
+      { id:"in_6", cat:"INSTRUCTIONS", grade:"ALL", en:"Raise your hand before you speak.", te:"మాట్లాడే ముందు మీ చేయి ఎత్తండి.", pr:"రైజ్ యువర్ హ్యాండ్ బిఫోర్ యూ స్పీక్.", st:"RAISE your HAND be-FORE you SPEAK.", av:"Avoid: 'Lift your hand up' or 'Put hand.'" },
+      { id:"in_7", cat:"INSTRUCTIONS", grade:"6–12", en:"Underline the key words in this paragraph.", te:"ఈ పేరాలోని ముఖ్యమైన పదాల కింద గీత గీయండి.", pr:"అండర్‌లైన్ ది కీ వర్డ్స్ ఇన్ దిస్ పారాగ్రాఫ్.", st:"UN-der-line the KEY words in this PA-ra-graph." },
+      // Praise
+      { id:"pr_1", cat:"PRAISE", grade:"ALL", en:"Wonderful answer! I am really proud of you.", te:"అద్భుతమైన సమాధానం! నిన్ను చూసి నేను నిజంగా గర్వపడుతున్నాను.", pr:"వండర్‌ఫుల్ ఆన్సర్! ఐ యామ్ రియల్లీ ప్రౌడ్ ఆఫ్ యూ.", st:"WON-der-ful AN-swer! I am REAL-ly PROUD of you." },
+      { id:"pr_2", cat:"PRAISE", grade:"1–5", en:"Well done! Give yourself a big round of applause.", te:"శభాష్! మీకు మీరే పెద్ద చప్పట్లు కొట్టుకోండి.", pr:"వెల్ డన్! గివ్ యువర్‌సెల్ఫ్ ఎ బిగ్ రౌండ్ ఆఫ్ అప్లాజ్.", st:"Well DONE! Give your-SELF a BIG round of ap-PLAUSE." },
+      { id:"pr_3", cat:"PRAISE", grade:"ALL", en:"That was a very good try. You're almost there!", te:"అది చాలా మంచి ప్రయత్నం. నువ్వు సమాధానానికి చాలా దగ్గరలో ఉన్నావు!", pr:"ద్యాట్ వాజ్ ఎ వెరీ గుడ్ ట్రై. యువర్ ఆల్మోస్ట్ దేర్!", st:"That was a VE-ry good TRY. You're AL-most THERE!", av:"Avoid: 'No, completely wrong!' — encourage effort first." },
+      { id:"pr_4", cat:"PRAISE", grade:"ALL", en:"Don't be afraid to make mistakes. That's how we learn.", te:"తప్పులు చేయడానికి భయపడవద్దు. అలానే మనం నేర్చుకుంటాం.", pr:"డోంట్ బి అఫ్రైడ్ టు మేక్ మిస్టేక్స్. ద్యాట్స్ హౌ వి లెర్న్.", st:"Don't be a-FRAID to make mis-TAKES. That's HOW we LEARN." },
+      { id:"pr_5", cat:"PRAISE", grade:"6–12", en:"I can see a huge improvement in your handwriting this week.", te:"ఈ వారం నీ చేతిరాతలో చాలా మంచి మార్పు కనిపిస్తోంది.", pr:"ఐ కెన్ సీ ఎ హ్యూజ్ ఇంప్రూవ్‌మెంట్ ఇన్ యువర్ హ్యాండ్‌రైటింగ్ దిస్ వీక్.", st:"I can see a HUGE im-PROVE-ment in your HAND-wri-ting." },
+      { id:"pr_6", cat:"PRAISE", grade:"ALL", en:"Thank you for asking such a thoughtful question.", te:"అంత మంచి ఆలోచనాత్మకమైన ప్రశ్న అడిగినందుకు ధన్యవాదాలు.", pr:"థ్యాంక్ యూ ఫర్ ఆస్కింగ్ సచ్ ఎ థాట్‌ఫుల్ క్వశ్చన్.", st:"THANK you for AS-king such a THOUGHT-ful QUES-tion." },
+      // Discipline
+      { id:"di_1", cat:"DISCIPLINE", grade:"ALL", en:"Please settle down and listen quietly.", te:"దయచేసి స్థిరంగా కూర్చుని నిశ్శబ్దంగా వినండి.", pr:"ప్లీజ్ సెటిల్ డౌన్ అండ్ లిసన్ క్వైట్లీ.", st:"Please SET-tle DOWN and LIS-ten QUI-et-ly.", av:"Avoid: 'Keep pin drop silence!' or 'Don't make sound.'" },
+      { id:"di_2", cat:"DISCIPLINE", grade:"ALL", en:"One person speaks at a time, please.", te:"దయచేసి ఒక సమయంలో ఒకరు మాత్రమే మాట్లాడండి.", pr:"వన్ పర్సన్ స్పీక్స్ ఎట్ ఎ టైమ్, ప్లీజ్.", st:"ONE per-son SPEAKS at a TIME, please." },
+      { id:"di_3", cat:"DISCIPLINE", grade:"ALL", en:"May I have your attention, please?", te:"దయచేసి మీరందరూ ఇటు వైపు దృష్టి పెడతారా?", pr:"మే ఐ హావ్ యువర్ అటెన్షన్, ప్లీజ్?", st:"May I HAVE your at-TEN-tion, please?" },
+      { id:"di_4", cat:"DISCIPLINE", grade:"6–12", en:"Let's focus on our task. You can chat during the break.", te:"మనం మన పనిపై దృష్టి పెడదాం. విరామ సమయంలో మాట్లాడుకోవచ్చు.", pr:"లెట్స్ ఫోకస్ ఆన్ అవర్ టాస్క్. యూ కెన్ చాట్ డ్యూరింగ్ ది బ్రేక్.", st:"Let's FO-cus on our TASK. Chat during the BREAK." },
+      { id:"di_5", cat:"DISCIPLINE", grade:"ALL", en:"Please excuse me, why are you late today?", te:"ఈరోజు నువ్వు ఎందుకు ఆలస్యంగా వచ్చావు?", pr:"ప్లీజ్ ఎక్స్‌క్యూజ్ మీ, వై ఆర్ యూ లేట్ టుడే?", st:"Why are you LATE to-DAY?", av:"Avoid: 'Why you came late?' (Remember 'are' before 'you'!)" },
+      { id:"di_6", cat:"DISCIPLINE", grade:"1–5", en:"Walking feet, please. No running inside the classroom.", te:"దయచేసి నడిచి వెళ్ళండి. తరగతి గదిలో పరుగెత్తకూడదు.", pr:"వాకింగ్ ఫీట్, ప్లీజ్. నో రన్నింగ్ ఇన్‌సైడ్ ది క్లాస్‌రూమ్.", st:"WALK-ing feet, please. No RUN-ning inside." },
+      { id:"di_7", cat:"DISCIPLINE", grade:"6–12", en:"Please keep your voice down so other classes aren't disturbed.", te:"ఇతర తరగతులకు ఇబ్బంది కలగకుండా దయచేసి నెమ్మదిగా మాట్లాడండి.", pr:"ప్లీజ్ కీప్ యువర్ వాయిస్ డౌన్ సో అదర్ క్లాసెస్ ఆరంట్ డిస్టర్బ్డ్.", st:"Keep your VOICE down so other CLASSES aren't dis-TURBED." },
+      // Questions
+      { id:"qa_1", cat:"QUESTIONS", grade:"ALL", en:"Do you have any questions about this topic?", te:"ఈ అంశంపై మీకు ఏమైనా ప్రశ్నలు ఉన్నాయా?", pr:"డు యూ హావ్ ఎనీ క్వశ్చన్స్ అబౌట్ దిస్ టాపిక్?", st:"Do you have ANY QUES-tions about this TO-pic?", av:"Avoid: 'Are you having any doubts?'" },
+      { id:"qa_2", cat:"QUESTIONS", grade:"ALL", en:"Is everything clear so far? Show me a thumbs up.", te:"ఇప్పటివరకు అంతా స్పష్టంగా ఉందా? బొటనవేలు ఎత్తి చూపండి.", pr:"ఈజ్ ఎవ్రీథింగ్ క్లియర్ సో ఫార్? షో మీ ఎ థంబ్స్ అప్.", st:"Is EV-ry-thing CLEAR so far? Show me a THUMBS UP." },
+      { id:"qa_3", cat:"QUESTIONS", grade:"ALL", en:"Would you like me to explain that one more time?", te:"దానిని నేను మరోసారి వివరించమంటారా?", pr:"వుడ్ యూ లైక్ మీ టు ఎక్స్‌ప్లైన్ ద్యాట్ వన్ మోర్ టైమ్?", st:"Would you like me to ex-PLAIN that ONE more TIME?" },
+      { id:"qa_4", cat:"QUESTIONS", grade:"6–12", en:"Can someone explain this idea in your own words?", te:"ఈ భావాన్ని ఎవరైనా మీ సొంత మాటల్లో వివరించగలరా?", pr:"కెన్ సమ్‌వన్ ఎక్స్‌ప్లైన్ దిస్ ఐడియా ఇన్ యువర్ ఓన్ వర్డ్స్?", st:"Can someone ex-PLAIN this in your OWN words?" },
+      { id:"qa_5", cat:"QUESTIONS", grade:"1–5", en:"Who would like to come to the board and try?", te:"ఎవరు బోర్డ్ దగ్గరకు వచ్చి ప్రయత్నించాలనుకుంటున్నారు?", pr:"హూ వుడ్ లైక్ టు కమ్ టు ది బోర్డ్ అండ్ ట్రై?", st:"WHO would like to come to the BOARD and TRY?" },
+      { id:"qa_6", cat:"QUESTIONS", grade:"ALL", en:"Take your time. Think carefully before answering.", te:"మీ సమయం తీసుకోండి. సమాధానం చెప్పే ముందు జాగ్రత్తగా ఆలోచించండి.", pr:"టేక్ యువర్ టైమ్. థింక్ కేర్‌ఫుల్లీ బిఫోర్ ఆన్సరింగ్.", st:"TAKE your TIME. Think CARE-ful-ly before AN-swer-ing." },
+      // Assessment
+      { id:"as_1", cat:"ASSESSMENT", grade:"ALL", en:"Please write down today's homework in your diary.", te:"దయచేసి ఈరోజు హోమ్‌వర్క్‌ని మీ డైరీలో రాసుకోండి.", pr:"ప్లీజ్ రైట్ డౌన్ టుడేస్ హోమ్‌వర్క్ ఇన్ యువర్ డైరీ.", st:"Write DOWN to-DAY's HOME-work in your DI-a-ry." },
+      { id:"as_2", cat:"ASSESSMENT", grade:"ALL", en:"Submit your assignments by Friday morning.", te:"శుక్రవారం ఉదయంలోగా మీ అసైన్‌మెంట్లను సమర్పించండి.", pr:"సబ్మిట్ యువర్ అసైన్‌మెంట్స్ బై ఫ్రైడే మార్నింగ్.", st:"Sub-MIT your as-SIGN-ments by FRI-day MOR-ning.", av:"Avoid: 'Give homework till Friday.' Use 'by Friday'!" },
+      { id:"as_3", cat:"ASSESSMENT", grade:"6–12", en:"Read every question twice before you start writing.", te:"రాయడం మొదలుపెట్టే ముందు ప్రతి ప్రశ్నను రెండుసార్లు చదవండి.", pr:"రీడ్ ఎవ్రీ క్వశ్చన్ ట్వైస్ బిఫోర్ యూ స్టార్ట్ రైటింగ్.", st:"READ every QUES-tion TWICE before you start WRI-ting." },
+      { id:"as_4", cat:"ASSESSMENT", grade:"ALL", en:"You have ten minutes left. Please check your answers.", te:"ఇంకా పది నిమిషాల సమయం ఉంది. దయచేసి మీ సమాధానాలను తనిఖీ చేసుకోండి.", pr:"యూ హావ్ టెన్ మినిట్స్ లెఫ్ట్. ప్లీజ్ చెక్ యువర్ ఆన్సర్స్.", st:"You have TEN min-utes LEFT. CHECK your AN-swers." },
+      { id:"as_5", cat:"ASSESSMENT", grade:"ALL", en:"Put your pens down, please. Time is up.", te:"దయచేసి మీ పెన్నులు కింద పెట్టండి. సమయం పూర్తయింది.", pr:"పుట్ యువర్ పెన్స్ డౌన్, ప్లీజ్. టైమ్ ఈజ్ అప్.", st:"PUT your PENS down, please. TIME is UP." },
+      { id:"as_6", cat:"ASSESSMENT", grade:"6–12", en:"Why didn't you complete your homework yesterday?", te:"నిన్న నువ్వు నీ హోమ్‌వర్క్ ఎందుకు పూర్తి చేయలేదు?", pr:"వై డిడంట్ యూ కంప్లీట్ యువర్ హోమ్‌వర్క్ యెస్టర్‌డే?", st:"Why DID-n't you com-PLETE your HOME-work?", av:"Avoid: 'Why you didn't completed?' — use base verb after 'didn't'!" },
+      // Parents
+      { id:"pt_1", cat:"PARENTS", grade:"ALL", en:"Welcome! Thank you for taking time to meet with me today.", te:"స్వాగతం! ఈరోజు నన్ను కలవడానికి సమయం కేటాయించినందుకు ధన్యవాదాలు.", pr:"వెల్‌కమ్! థ్యాంక్ యూ ఫర్ టేకింగ్ టైమ్ టు మీట్ విత్ మీ టుడే.", st:"WEL-come! THANK you for ta-king TIME to MEET me." },
+      { id:"pt_2", cat:"PARENTS", grade:"ALL", en:"Your child is polite and works well with classmates.", te:"మీ పిల్లవాడు మర్యాదగా ఉంటాడు మరియు తోటి విద్యార్థులతో బాగా కలిసిపోతాడు.", pr:"యువర్ చైల్డ్ ఈజ్ పొలైట్ అండ్ వర్క్స్ వెల్ విత్ క్లాస్‌మేట్స్.", st:"Your child is po-LITE and works WELL with CLASS-mates." },
+      { id:"pt_3", cat:"PARENTS", grade:"ALL", en:"With a little regular practice at home, she will improve quickly.", te:"ఇంట్లో కొద్దిగా క్రమం తప్పకుండా సాధన చేస్తే, ఆమె త్వరగా మెరుగుపడుతుంది.", pr:"విత్ ఎ లిటిల్ రెగ్యులర్ ప్రాక్టీస్ ఎట్ హోమ్, షీ విల్ ఇంప్రూవ్ క్విక్లీ.", st:"With RE-gu-lar PRAC-tice at home, she will im-PROVE quick-ly." },
+      { id:"pt_4", cat:"PARENTS", grade:"6–12", en:"Could you please check his diary and sign it every evening?", te:"దయచేసి ప్రతిరోజూ సాయంత్రం అతని డైరీ చూసి సంతకం చేస్తారా?", pr:"కుడ్ యూ ప్లీజ్ చెక్ హిజ్ డైరీ అండ్ సైన్ ఇట్ ఎవ్రీ ఈవెనింగ్?", st:"COULD you please CHECK his DI-a-ry and SIGN it?" },
+      { id:"pt_5", cat:"PARENTS", grade:"ALL", en:"Please feel free to message me if you have any concerns.", te:"మీకు ఏవైనా ఆందోళనలు ఉంటే దయచేసి నాకు సంకోచించకుండా మెసేజ్ చేయండి.", pr:"ప్లీజ్ ఫీల్ ఫ్రీ టు మెసేజ్ మీ ఇఫ్ యూ హావ్ ఎనీ కన్సర్న్స్.", st:"Feel FREE to MES-sage me if you have ANY con-CERNS." },
+      { id:"pt_6", cat:"PARENTS", grade:"1–5", en:"Let's encourage her to read aloud for fifteen minutes every day.", te:"ఆమెను ప్రతిరోజూ పదిహేను నిమిషాలు బిగ్గరగా చదివేలా ప్రోత్సహిద్దాం.", pr:"లెట్స్ ఎంకరేజ్ హర్ టు రీడ్ అలౌడ్ ఫర్ ఫిఫ్టీన్ మినిట్స్ ఎవ్రీ డే.", st:"Let's en-COU-rage her to read a-LOUD for FIF-teen minutes." },
+      // Safety & Attendance
+      { id:"sf_1", cat:"SAFETY", grade:"ALL", en:"Let's take attendance. Please answer when I call your name.", te:"హాజరు తీసుకుందాం. నేను మీ పేరు పిలిచినప్పుడు సమాధానం చెప్పండి.", pr:"లెట్స్ టేక్ అటెండెన్స్. ప్లీజ్ ఆన్సర్ వెన్ ఐ కాల్ యువర్ నేమ్.", st:"Let's take at-TEN-dance. AN-swer when I call your NAME." },
+      { id:"sf_2", cat:"SAFETY", grade:"ALL", en:"Who is absent today? Do you know why?", te:"ఈరోజు ఎవరు గైర్హాజరయ్యారు? ఎందుకో మీకు తెలుసా?", pr:"హూ ఈజ్ అబ్సెంట్ టుడే? డు యూ నో వై?", st:"WHO is AB-sent to-DAY? Do you know WHY?" },
+      { id:"sf_3", cat:"SAFETY", grade:"1–5", en:"Please drink some water and sit quietly for a moment.", te:"దయచేసి కొద్దిగా నీళ్ళు తాగి కాసేపు ప్రశాంతంగా కూర్చోండి.", pr:"ప్లీజ్ డ్రింక్ సమ్ వాటర్ అండ్ సిట్ క్వైట్లీ ఫర్ ఎ మూమెంట్.", st:"DRINK some WA-ter and sit QUI-et-ly for a MO-ment." },
+      { id:"sf_4", cat:"SAFETY", grade:"ALL", en:"Are you feeling unwell? Let's inform the school nurse.", te:"నీకు ఒంట్లో బాగోలేదా? పాఠశాల నర్సుకు తెలియజేద్దాం.", pr:"ఆర్ యూ ఫీలింగ్ అన్‌వెల్? లెట్స్ ఇన్ఫార్మ్ ది స్కూల్ నర్స్.", st:"Are you feeling un-WELL? Let's in-FORM the NURSE." },
+      { id:"sf_5", cat:"SAFETY", grade:"ALL", en:"Please line up neatly along the wall before we leave.", te:"మనం బయటకు వెళ్ళే ముందు గోడ పక్కగా చక్కగా వరుసలో నిలబడండి.", pr:"ప్లీజ్ లైన్ అప్ నీట్లీ అలాంగ్ ది వాల్ బిఫోర్ వి లీవ్.", st:"LINE up NEAT-ly along the WALL before we LEAVE." },
+      // Tenses
+      { id:"tn_1", cat:"TENSES", grade:"ALL", en:"Every day, we read one short story in class.", te:"ప్రతిరోజూ మనం తరగతిలో ఒక చిన్న కథ చదువుతాము. (Simple Present — అలవాట్లు)", pr:"ఎవ్రీ డే, వి రీడ్ వన్ షార్ట్ స్టోరీ ఇన్ క్లాస్.", st:"EV-ry day, we READ one short STO-ry.", av:"Use Simple Present for daily routines & facts." },
+      { id:"tn_2", cat:"TENSES", grade:"ALL", en:"I am writing the key points on the board right now.", te:"నేను ఇప్పుడు బోర్డుపై ముఖ్య అంశాలు రాస్తున్నాను. (Present Continuous — ఇప్పుడే జరిగేది)", pr:"ఐ యామ్ రైటింగ్ ది కీ పాయింట్స్ ఆన్ ది బోర్డ్ రైట్ నౌ.", st:"I am WRI-ting the KEY points RIGHT now.", av:"Avoid: 'I write on board now.' Use 'am + -ing' for happening now!" },
+      { id:"tn_3", cat:"TENSES", grade:"ALL", en:"She always submits her notebook on time.", te:"ఆమె ఎప్పుడూ తన నోట్‌బుక్‌ను సమయానికి ఇస్తుంది. (he/she/it → verb + s)", pr:"షీ ఆల్వేస్ సబ్మిట్స్ హర్ నోట్‌బుక్ ఆన్ టైమ్.", st:"She AL-ways sub-MITS her NOTE-book on TIME.", av:"Avoid: 'She always submit.' Add -s for he/she/it!" },
+      { id:"tn_4", cat:"TENSES", grade:"ALL", en:"Yesterday, we learned about the water cycle.", te:"నిన్న మనం నీటి చక్రం గురించి నేర్చుకున్నాము. (Simple Past)", pr:"యెస్టర్‌డే, వి లెర్న్డ్ అబౌట్ ది వాటర్ సైకిల్.", st:"YES-ter-day, we LEARNED about the WA-ter cy-cle.", av:"Irregular verbs: teach→taught, go→went, write→wrote, come→came." },
+      { id:"tn_5", cat:"TENSES", grade:"ALL", en:"I didn't receive your homework yesterday.", te:"నిన్న నాకు నీ హోమ్‌వర్క్ అందలేదు. (didn't + base verb)", pr:"ఐ డిడంట్ రిసీవ్ యువర్ హోమ్‌వర్క్ యెస్టర్‌డే.", st:"I DID-n't re-CEIVE your HOME-work.", av:"Avoid: 'I didn't received.' Never use past tense after 'didn't'!" },
+      { id:"tn_6", cat:"TENSES", grade:"ALL", en:"Tomorrow, we will start a brand-new chapter.", te:"రేపు మనం ఒక కొత్త పాఠాన్ని మొదలుపెడతాము. (Future — will)", pr:"టుమారో, వి విల్ స్టార్ట్ ఎ బ్రాండ్-న్యూ చాప్టర్.", st:"To-MOR-row, we will START a new CHAP-ter." },
+      { id:"tn_7", cat:"TENSES", grade:"ALL", en:"We are going to have a short quiz on Friday.", te:"శుక్రవారం మనం ఒక చిన్న క్విజ్ నిర్వహించబోతున్నాము. (Future — going to)", pr:"వి ఆర్ గోయింగ్ టు హావ్ ఎ షార్ట్ క్విజ్ ఆన్ ఫ్రైడే.", st:"We are GO-ing to HAVE a short QUIZ on FRI-day.", av:"Use 'going to' for planned future activities!" },
+      { id:"tn_8", cat:"TENSES", grade:"6–12", en:"I have already checked all your answer sheets.", te:"నేను ఇప్పటికే మీ అందరి సమాధాన పత్రాలను తనిఖీ చేశాను. (Present Perfect)", pr:"ఐ హావ్ ఆల్‌రెడీ చెక్డ్ ఆల్ యువర్ ఆన్సర్ షీట్స్.", st:"I have al-REA-dy CHECKED your AN-swer sheets.", av:"Use 'have/has + V3' for completed actions with result now!" },
+      { id:"tn_9", cat:"TENSES", grade:"6–12", en:"She has been studying English since June.", te:"ఆమె జూన్ నుండి ఇంగ్లీష్ చదువుతోంది. (since = start time, for = duration)", pr:"షీ హాజ్ బీన్ స్టడీయింగ్ ఇంగ్లీష్ సిన్స్ జూన్.", st:"She has been STU-dy-ing ENG-lish SINCE June.", av:"Avoid: 'from June' or 'since two hours' — use 'for two hours'!" },
+      // Questioning
+      { id:"qn_1", cat:"QUESTIONING", grade:"ALL", en:"Are you ready to begin the activity?", te:"మీరు కార్యాచరణ మొదలుపెట్టడానికి సిద్ధంగా ఉన్నారా? (Are/Is + subject)", pr:"ఆర్ యూ రెడీ టు బిగిన్ ది యాక్టివిటీ?", st:"Are you REA-dy to be-GIN?", av:"Avoid: 'You are ready?' — put 'Are' first!" },
+      { id:"qn_2", cat:"QUESTIONING", grade:"ALL", en:"Do you remember the formula we learned?", te:"మనం నేర్చుకున్న సూత్రం మీకు గుర్తుందా? (Do/Does + base verb)", pr:"డు యూ రిమెంబర్ ది ఫార్ములా వి లెర్న్డ్?", st:"Do you re-MEM-ber the FOR-mu-la?", av:"Avoid: 'You remember?' Add 'Do' at the start!" },
+      { id:"qn_3", cat:"QUESTIONING", grade:"ALL", en:"Did you complete all five sums?", te:"నువ్వు ఆ ఐదు లెక్కలూ పూర్తి చేశావా? (Did + base verb)", pr:"డిడ్ యూ కంప్లీట్ ఆల్ ఫైవ్ సమ్స్?", st:"Did you com-PLETE all FIVE sums?", av:"Avoid: 'Did you completed?' Always use base verb!" },
+      { id:"qn_4", cat:"QUESTIONING", grade:"ALL", en:"Have you brought your science notebook today?", te:"ఈరోజు నువ్వు నీ సైన్స్ నోట్‌బుక్ తెచ్చావా? (Have/Has + V3)", pr:"హావ్ యూ బ్రాట్ యువర్ సైన్స్ నోట్‌బుక్ టుడే?", st:"Have you BROUGHT your SCI-ence NOTE-book?" },
+      { id:"qn_5", cat:"QUESTIONING", grade:"ALL", en:"What is the main idea of this paragraph?", te:"ఈ పేరా యొక్క ముఖ్య భావం ఏమిటి? (What — విషయం కోసం)", pr:"వాట్ ఈజ్ ది మెయిన్ ఐడియా ఆఫ్ దిస్ పారాగ్రాఫ్?", st:"WHAT is the MAIN i-DEA?" },
+      { id:"qn_6", cat:"QUESTIONING", grade:"ALL", en:"Why do you think this answer is correct?", te:"ఈ సమాధానం ఎందుకు సరైనదని నీవు అనుకుంటున్నావు? (Why — కారణం కోసం)", pr:"వై డు యూ థింక్ దిస్ ఆన్సర్ ఈజ్ కరెక్ట్?", st:"WHY do you THINK this is cor-RECT?" },
+      { id:"qn_7", cat:"QUESTIONING", grade:"6–12", en:"How can we solve this problem in a simpler way?", te:"ఈ సమస్యను ఇంకా సులభంగా ఎలా పరిష్కరించవచ్చు? (How — విధానం కోసం)", pr:"హౌ కెన్ వి సాల్వ్ దిస్ ప్రాబ్లమ్ ఇన్ ఎ సింప్లర్ వే?", st:"HOW can we SOLVE this SIM-pler?" },
+      { id:"qn_8", cat:"QUESTIONING", grade:"ALL", en:"Where and when did this event happen?", te:"ఈ సంఘటన ఎక్కడ మరియు ఎప్పుడు జరిగింది? (Where/When — స్థలం & సమయం)", pr:"వేర్ అండ్ వెన్ డిడ్ దిస్ ఈవెంట్ హాపెన్?", st:"WHERE and WHEN did this HAP-pen?", av:"Avoid: 'Where this happened?' Always add 'did'!" },
+      // Conjunctions
+      { id:"cj_1", cat:"CONJUNCTIONS", grade:"ALL", en:"Open your textbook and turn to page twelve.", te:"మీ పాఠ్యపుస్తకం తెరవండి మరియు 12వ పేజీకి తిప్పండి. (and — కలపడానికి)", pr:"ఓపెన్ యువర్ టెక్స్ట్‌బుక్ అండ్ టర్న్ టు పేజ్ ట్వెల్వ్.", st:"O-pen your BOOK and TURN to page TWELVE." },
+      { id:"cj_2", cat:"CONJUNCTIONS", grade:"ALL", en:"Your answer is close, but check the final step.", te:"నీ సమాధానం దగ్గరగా ఉంది, కానీ చివరి స్టెప్‌ను మళ్ళీ చూడు. (but — వ్యతిరేకత)", pr:"యువర్ ఆన్సర్ ఈజ్ క్లోజ్, బట్ చెక్ ది ఫైనల్ స్టెప్.", st:"Your AN-swer is CLOSE, but CHECK the step." },
+      { id:"cj_3", cat:"CONJUNCTIONS", grade:"ALL", en:"Please speak loudly so everyone at the back can hear.", te:"వెనుక ఉన్న అందరికీ వినిపించేలా దయచేసి బిగ్గరగా మాట్లాడండి. (so — ఫలితం)", pr:"ప్లీజ్ స్పీక్ లౌడ్లీ సో ఎవ్రీవన్ ఎట్ ది బ్యాక్ కెన్ హియర్.", st:"Speak LOUD-ly so EV-ry-one can HEAR." },
+      { id:"cj_4", cat:"CONJUNCTIONS", grade:"ALL", en:"We revise daily because practice builds confidence.", te:"సాధన వల్ల ఆత్మవిశ్వాసం పెరుగుతుంది కాబట్టి మనం రోజూ పునశ్చరణ చేస్తాము. (because — కారణం)", pr:"వి రివైజ్ డైలీ బికాజ్ ప్రాక్టీస్ బిల్డ్స్ కాన్ఫిడెన్స్.", st:"We re-VISE because PRAC-tice builds CON-fi-dence." },
+      { id:"cj_5", cat:"CONJUNCTIONS", grade:"ALL", en:"Would you like to read alone or with a partner?", te:"నువ్వు ఒంటరిగా చదువుతావా లేక స్నేహితుడితో కలిసి చదువుతావా? (or — ఎంపిక)", pr:"వుడ్ యూ లైక్ టు రీడ్ అలోన్ ఆర్ విత్ ఎ పార్ట్నర్?", st:"Read a-LONE or with a PART-ner?" },
+      { id:"cj_6", cat:"CONJUNCTIONS", grade:"6–12", en:"Although the question looks long, it is actually easy.", te:"ఆ ప్రశ్న పొడవుగా కనిపించినప్పటికీ, నిజానికి అది సులభమే. (although — అయినప్పటికీ)", pr:"ఆల్దో ది క్వశ్చన్ లుక్స్ లాంగ్, ఇట్ ఈజ్ యాక్చువల్లీ ఈజీ.", st:"Al-THOUGH it looks LONG, it is EA-sy.", av:"Avoid: 'Although..., but...' — never use both together!" },
+      { id:"cj_7", cat:"CONJUNCTIONS", grade:"ALL", en:"If you finish early, please check your spelling.", te:"నువ్వు ముందుగా పూర్తి చేస్తే, దయచేసి నీ స్పెల్లింగ్ తనిఖీ చేసుకో. (if — షరతు)", pr:"ఇఫ్ యూ ఫినిష్ ఎర్లీ, ప్లీజ్ చెక్ యువర్ స్పెల్లింగ్.", st:"IF you finish EAR-ly, CHECK your SPEL-ling." },
+      { id:"cj_8", cat:"CONJUNCTIONS", grade:"6–12", en:"Please wait until the bell rings before packing your bags.", te:"మీ బ్యాగ్‌లు సర్దుకునే ముందు గంట మోగే వరకు దయచేసి వేచి ఉండండి. (until / before)", pr:"ప్లీజ్ వెయిట్ అంటిల్ ది బెల్ రింగ్స్ బిఫోర్ ప్యాకింగ్ యువర్ బ్యాగ్స్.", st:"WAIT un-TIL the bell rings be-FORE pack-ing." }
+    ];
+
+    const LESSONS = [
+      { id:"day_1", day:1, title:"Warm Morning Openings", te:"ఉదయం తరగతి శుభారంభం", sub:"Start every class calmly and confidently", min:4, xp:25, phrases:["gr_1","gr_2","gr_3","gr_4"], speak:"gr_1", quiz:[
+        { p:"What is the warmest way to ask students to sit down?", h:"విద్యార్థులను మర్యాదగా కూర్చోమని చెప్పడానికి ఉత్తమ వాక్యం ఏది?", o:["Sit down fast, all of you.","Good morning, everyone! Please take your seats.","You people sit quietly now."], c:1, e:"'Please take your seats' is polite, calm, and models good English.", te:"'Please take your seats' మర్యాదగా మరియు ప్రశాంతంగా ఉంటుంది." },
+        { p:"Which sentence naturally reviews the previous lesson?", h:"నిన్నటి పాఠాన్ని గుర్తుచేసుకోవడానికి సహజమైన వాక్యం ఏది?", o:["Remember yesterday class what I told?","Let's quickly recall what we learned yesterday.","Yesterday topic repeat me."], c:1, e:"'Recall what we learned yesterday' is grammatically clean.", te:"వ్యాకరణపరంగా సరైనది మరియు సహజంగా ఉంటుంది." }
+      ]},
+      { id:"day_2", day:2, title:"Clear Textbook Instructions", te:"స్పష్టమైన పుస్తక సూచనలు", sub:"Guide students through pages and notebooks smoothly", min:5, xp:25, phrases:["in_1","in_2","in_3","in_4"], speak:"in_1", quiz:[
+        { p:"Pick the natural classroom English:", h:"సరైన పుస్తక సూచనను ఎంచుకోండి:", o:["Open page number forty-two.","Please open your textbook to page forty-two.","Open book 42 page."], c:1, e:"Skip the word 'number' and say 'to page forty-two'.", te:"పేజీ చెప్పేటప్పుడు 'number' అవసరం లేదు." },
+        { p:"Fix this common mistake: 'Repeat it again.'", h:"'Repeat it again.' అనే తప్పును సరిదిద్దండి:", o:["Repeat it again once more.","Please repeat that after me.","Tell repeat again."], c:1, e:"'Repeat' already means 'say again', so never add 'again'.", te:"'Repeat' అంటేనే మళ్ళీ చెప్పడం, కాబట్టి 'again' వాడకూడదు." }
+      ]},
+      { id:"day_3", day:3, title:"Positive Classroom Discipline", te:"సానుకూల తరగతి నియంత్రణ", sub:"Keep order firmly without sounding harsh", min:5, xp:30, phrases:["di_1","di_2","di_3","di_7"], speak:"di_1", quiz:[
+        { p:"Instead of 'Keep pin drop silence!', say:", h:"'Keep pin drop silence!' బదులు ఏమి చెప్పాలి?", o:["Stop making sound!","Please settle down and listen quietly.","Shut your mouth immediately."], c:1, e:"Warm authority builds mutual respect.", te:"మర్యాదగా ఉంటూనే క్రమశిక్షణను తెస్తుంది." },
+        { p:"When several students shout answers together:", h:"చాలామంది ఒకేసారి మాట్లాడితే ఏమి అనాలి?", o:["One person speaks at a time, please.","All quiet now no speaking.","Why all talking together?"], c:0, e:"Short, clear rules are easy to follow.", te:"చిన్న, స్పష్టమైన వాక్యాలను పిల్లలు సులభంగా పాటిస్తారు." }
+      ]},
+      { id:"day_4", day:4, title:"Asking Questions Naturally", te:"సహజంగా ప్రశ్నలు అడగడం", sub:"Replace 'Any doubts?' with inviting questions", min:5, xp:30, phrases:["qa_1","qa_2","qa_3","qa_6"], speak:"qa_1", quiz:[
+        { p:"Which question sounds most natural in English?", h:"ఇంగ్లీషులో అత్యంత సహజంగా వినిపించే ప్రశ్న ఏది?", o:["Are you having any doubts?","Do you have any questions about this topic?","Understood or not?"], c:1, e:"'Do you have any questions?' invites curiosity.", te:"'Doubts' బదులు 'questions' అని అడగడం సహజం." },
+        { p:"How can you check understanding visually?", h:"విద్యార్థులకు అర్థమైందో లేదో ఎలా తెలుసుకోవచ్చు?", o:["Is everything clear so far? Show me a thumbs up.","Tell yes or no fast.","Clear no?"], c:0, e:"Thumbs up helps shy students respond safely.", te:"సిగ్గుపడే విద్యార్థులు కూడా సమాధానం ఇస్తారు." }
+      ]},
+      { id:"day_5", day:5, title:"Praising Effort & Courage", te:"ప్రయత్నాన్ని ప్రశంసించడం", sub:"Build student confidence with specific praise", min:4, xp:25, phrases:["pr_1","pr_2","pr_3","pr_4"], speak:"pr_3", quiz:[
+        { p:"A student gives a wrong answer after trying hard. Say:", h:"ఒక విద్యార్థి ప్రయత్నించి తప్పు చెబితే ఏమనాలి?", o:["No, completely wrong. Sit down.","That was a very good try. You're almost there!","You never study properly."], c:1, e:"Praising effort keeps students brave enough to try again.", te:"ప్రయత్నాన్ని ప్రశంసిస్తే మళ్ళీ ప్రయత్నిస్తారు." }
+      ]},
+      { id:"day_6", day:6, title:"Handling Late Arrivals", te:"ఆలస్యంగా వచ్చిన విద్యార్థులతో", sub:"Fix common question-order mistakes", min:4, xp:30, phrases:["di_5","as_6","sf_1","sf_2"], speak:"di_5", quiz:[
+        { p:"Choose the grammatically correct question:", h:"వ్యాకరణపరంగా సరైన ప్రశ్నను ఎంచుకోండి:", o:["Why you came late today?","Why are you late today?","Why late you today?"], c:1, e:"Always place 'are' before 'you' in questions.", te:"ప్రశ్నల్లో 'you' కంటే ముందు 'are' వాడాలి." },
+        { p:"Fix: 'Why didn't you completed your homework?'", h:"'didn't' తర్వాత ఏ క్రియ రూపం వాడాలి?", o:["Why didn't you complete your homework yesterday?","Why didn't you completing your homework?","Why you didn't completed homework?"], c:0, e:"After 'didn't', always use the base verb ('complete').", te:"'didn't' తర్వాత ఎప్పుడూ మొదటి రూపం (complete) వాడాలి." }
+      ]},
+      { id:"day_7", day:7, title:"Group Work & Participation", te:"గుంపు చర్చలు & భాగస్వామ్యం", sub:"Energize active learning across grades", min:5, xp:30, phrases:["in_5","in_6","qa_4","qa_5"], speak:"in_5", quiz:[
+        { p:"Best phrase for asking students to put hands up:", h:"చేయి ఎత్తమని చెప్పడానికి సరైన వాక్యం:", o:["Lift your hand up.","Raise your hand before you speak.","Put hand up fast."], c:1, e:"'Raise your hand' is standard classroom English.", te:"'Raise your hand' సరైన ప్రయోగం." }
+      ]},
+      { id:"day_8", day:8, title:"Homework & Exam Timing", te:"హోమ్‌వర్క్ & పరీక్షల సమయపాలన", sub:"Set clear deadlines and calm exam instructions", min:5, xp:30, phrases:["as_1","as_2","as_3","as_4","as_5"], speak:"as_2", quiz:[
+        { p:"Which preposition sets a deadline correctly?", h:"గడువు చెప్పడానికి ఏ పదం వాడాలి?", o:["Submit your assignments till Friday morning.","Submit your assignments by Friday morning.","Submit your assignments on till Friday."], c:1, e:"Use 'by' for deadlines.", te:"చివరి గడువు చెప్పడానికి 'by' వాడాలి." }
+      ]},
+      { id:"day_9", day:9, title:"Confident Parent Meetings", te:"తల్లిదండ్రుల సమావేశం", sub:"Share praise and growth plans respectfully", min:6, xp:35, phrases:["pt_1","pt_2","pt_3","pt_4","pt_5"], speak:"pt_1", quiz:[
+        { p:"How should you open feedback about a struggling student?", h:"తల్లిదండ్రులతో ఎలా మొదలుపెట్టాలి?", o:["Your child is very weak and careless.","Your child is polite and works well with classmates. With regular practice, he will improve.","Nothing can be done at school."], c:1, e:"Start with a strength, then offer a practical next step.", te:"ముందుగా మంచి లక్షణం చెప్పి, తర్వాత సలహా ఇవ్వాలి." }
+      ]},
+      { id:"day_10", day:10, title:"Care, Safety & Smooth Endings", te:"సంరక్షణ, భద్రత & ముగింపు", sub:"Close lessons calmly and care for student health", min:4, xp:35, phrases:["sf_3","sf_4","sf_5","gr_5","gr_6"], speak:"sf_4", quiz:[
+        { p:"A child looks pale and tired. What should you say?", h:"ఒక విద్యార్థి అలసిపోతే ఏమని అడగాలి?", o:["Are you feeling unwell? Let's inform the school nurse.","Why you sleeping in class?","Stand up at the back."], c:0, e:"Gentle check-ins build trust and keep kids safe.", te:"ఆరోగ్యం అడగడం వల్ల విద్యార్థులకు నమ్మకం పెరుగుతుంది." }
+      ]},
+      // ── FAST-TRACK GRAMMAR CLASSES (Tenses, Questioning, Conjunctions) ──
+      { id:"day_11", day:11, track:"grammar", title:"Present Tense (Habits vs Now)", te:"వర్తమాన కాలం — అలవాట్లు & ఇప్పుడు", sub:"Master Simple Present & Present Continuous fast", min:6, xp:40,
+        tip:"Formula: Habit → Subject + V1 (he/she/it + s). Happening NOW → am/is/are + V-ing.",
+        tipTe:"సూత్రం: రోజూ చేసేవి → V1 (he/she/it కు -s). ఇప్పుడే జరిగేవి → am/is/are + V-ing.",
+        phrases:["tn_1","tn_2","tn_3"], speak:"tn_2", quiz:[
+        { p:"Pick the sentence for an action happening RIGHT NOW:", h:"ఇప్పుడే జరుగుతున్న పనిని తెలిపే వాక్యం ఏది?", o:["I write on the board now.","I am writing the key points on the board right now.","I wrote on the board now."], c:1, e:"Always use am/is/are + verb-ing for actions happening right now.", te:"ఇప్పుడు జరుగుతున్న పనికి am/is/are + ing వాడాలి." },
+        { p:"Choose the correct Simple Present sentence:", h:"సరైన Simple Present వాక్యాన్ని ఎంచుకోండి:", o:["She always submit her notebook.","She always submits her notebook on time.","She always submitting her notebook."], c:1, e:"With he/she/it in Simple Present, add -s to the verb (submits).", te:"he/she/it తో Simple Present లో క్రియకు -s కలపాలి." }
+      ]},
+      { id:"day_12", day:12, track:"grammar", title:"Past Tense (Yesterday's Class)", te:"భూత కాలం — నిన్నటి తరగతి", sub:"Talk smoothly about past lessons & avoid 'didn't + V2'", min:6, xp:40,
+        tip:"Formula: Positive → Subject + V2 (went, taught, wrote, learned). Negative → didn't + V1 (base verb!).",
+        tipTe:"సూత్రం: జరిగిన పని → V2 (went, taught, wrote). జరగలేదు → didn't + V1 (మొదటి రూపం మాత్రమే!).",
+        phrases:["tn_4","tn_5","as_6"], speak:"tn_4", quiz:[
+        { p:"Fix: 'I didn't received your homework yesterday.'", h:"'didn't' తర్వాత ఏ రూపం వాడాలి?", o:["I didn't received it.","I didn't receive your homework yesterday.","I don't received it."], c:1, e:"After 'didn't', always use the base form (receive, come, complete).", te:"'didn't' తర్వాత ఎప్పుడూ క్రియ మొదటి రూపం మాత్రమే వాడాలి." },
+        { p:"Which sentence correctly describes yesterday's lesson?", h:"నిన్నటి పాఠాన్ని సరిగ్గా చెప్పే వాక్యం ఏది?", o:["Yesterday, we learned about the water cycle.","Yesterday, we learn about the water cycle.","Yesterday, we learning about the water cycle."], c:0, e:"Use past verb 'learned' with time words like 'yesterday'.", te:"'yesterday' తో భూతకాల క్రియ 'learned' వాడాలి." }
+      ]},
+      { id:"day_13", day:13, track:"grammar", title:"Future Tense (Will & Going To)", te:"భవిష్యత్ కాలం — రేపటి ప్రణాళికలు", sub:"Announce tomorrow's lessons, quizzes & plans clearly", min:5, xp:40,
+        tip:"Formula: Quick decision / promise → will + V1. Already planned → am/is/are going to + V1.",
+        tipTe:"సూత్రం: వెంటనే తీసుకున్న నిర్ణయం → will + V1. ముందే నిర్ణయించిన ప్రణాళిక → going to + V1.",
+        phrases:["tn_6","tn_7","gr_6"], speak:"tn_7", quiz:[
+        { p:"How do you announce a planned quiz for Friday?", h:"శుక్రవారం క్విజ్ ప్రణాళికను ఎలా ప్రకటించాలి?", o:["We are going to have a short quiz on Friday.","We going to had quiz Friday.","We will having quiz Friday."], c:0, e:"Use 'am/is/are going to + base verb' for planned events.", te:"ప్రణాళిక చేసిన పనులకు 'going to + V1' సహజంగా ఉంటుంది." },
+        { p:"Complete: 'Tomorrow, we ___ start a new chapter.'", h:"ఖాళీని పూరించండి:", o:["are","will","did"], c:1, e:"Use 'will + base verb' for simple future statements.", te:"భవిష్యత్ కాలానికి 'will + start' సరైనది." }
+      ]},
+      { id:"day_14", day:14, track:"grammar", title:"Present Perfect (Since vs For)", te:"పూర్ణ వర్తమాన కాలం — ఇప్పటికే పూర్తయినవి", sub:"Speak about finished tasks & durations accurately", min:6, xp:45,
+        tip:"Formula: have/has + V3 (checked, finished, taught). 'since' = start point (since June). 'for' = duration (for 2 hours).",
+        tipTe:"సూత్రం: ఇప్పుడే/ఇప్పటికే పూర్తయినవి → have/has + V3. 'since' = ఎప్పటి నుండి (since June), 'for' = ఎంత కాలం (for 2 hours).",
+        phrases:["tn_8","tn_9","qn_4"], speak:"tn_8", quiz:[
+        { p:"Pick the correct sentence using 'since' or 'for':", h:"'since' లేదా 'for' తో సరైన వాక్యం ఏది?", o:["She has been studying English since two hours.","She has been studying English for two hours.","She is studying English from two hours."], c:1, e:"Use 'for' with durations (two hours, five days); use 'since' with starting points (June, 9 AM).", te:"సమయ పరిధికి (two hours) 'for', ప్రారంభ సమయానికి (June) 'since' వాడాలి." },
+        { p:"Which means you already finished checking papers?", h:"పేపర్లు ఇప్పటికే చూశాను అని చెప్పే సరైన వాక్యం:", o:["I have already checked all your answer sheets.","I already checking your papers.","I has checked your papers."], c:0, e:"Use 'have + V3' with 'I/you/we/they' (has + V3 with he/she/it).", te:"'I' తో 'have + checked' వాడాలి." }
+      ]},
+      { id:"day_15", day:15, track:"grammar", title:"Questioning I: Yes/No Questions", te:"ప్రశ్నించే కళ 1 — అవును/కాదు ప్రశ్నలు", sub:"Put Are / Do / Did / Have in the right place every time", min:6, xp:45,
+        tip:"Golden Rule: Swap the helper verb to the FRONT → Are you…? / Do you…? / Did you…? / Have you…?",
+        tipTe:"బంగారు సూత్రం: సహాయక క్రియను ముందుకు తీసుకురండి → Are you…? / Do you…? / Did you…? / Have you…?",
+        phrases:["qn_1","qn_2","qn_3","qn_4"], speak:"qn_3", quiz:[
+        { p:"Choose the correct Yes/No question:", h:"సరైన ప్రశ్నను ఎంచుకోండి:", o:["You finished all five sums?","Did you complete all five sums?","Did you completed all five sums?"], c:1, e:"Start with 'Did', followed by subject + base verb ('complete').", te:"'Did' ముందు పెట్టి, తర్వాత మొదటి రూపం 'complete' వాడాలి." },
+        { p:"Ask properly if students have their books:", h:"విద్యార్థులు పుస్తకాలు తెచ్చారా అని ఎలా అడగాలి?", o:["Have you brought your science notebook today?","You have bring science book?","Has you brought book?"], c:0, e:"Use 'Have you + V3' (brought) to ask about today's result.", te:"'Have you brought' అనేది సరైన ప్రశ్న రూపం." }
+      ]},
+      { id:"day_16", day:16, track:"grammar", title:"Questioning II: WH- Questions", te:"ప్రశ్నించే కళ 2 — What, Why, How, When", sub:"Ask thought-provoking questions that engage students", min:6, xp:45,
+        tip:"Golden Rule: WH-word + helper verb + subject + verb! (e.g., Why do you think…? / Where did this happen?)",
+        tipTe:"బంగారు సూత్రం: WH పదం + సహాయక క్రియ + కర్త + క్రియ! (Why do you think…? / Where did this happen?)",
+        phrases:["qn_5","qn_6","qn_7","qn_8"], speak:"qn_6", quiz:[
+        { p:"Fix the word order: 'Where this event happened?'", h:"సరైన పద క్రమాన్ని ఎంచుకోండి:", o:["Where did this event happen?","Where happened this event?","Where this event did happen?"], c:0, e:"Always place the helper verb ('did') right after the WH-word.", te:"WH-word తర్వాత వెంటనే 'did' రావాలి." },
+        { p:"Which question encourages deeper thinking in class?", h:"విద్యార్థులను ఆలోచింపజేసే ఉత్తమ ప్రశ్న ఏది?", o:["Any doubt?","Why do you think this answer is correct?","Read fast."], c:1, e:"'Why' and 'How' questions train students to reason and speak more English!", te:"'Why' మరియు 'How' ప్రశ్నలు విద్యార్థుల ఆలోచనను పెంచుతాయి." }
+      ]},
+      { id:"day_17", day:17, track:"grammar", title:"Conjunctions I: and, but, so, because, or", te:"సంయోజకాలు 1 — వాక్యాలను కలపడం", sub:"Stop speaking in broken fragments — connect ideas smoothly", min:5, xp:45,
+        tip:"and = add • but = contrast • because = reason • so = result • or = choice.",
+        tipTe:"and = మరియు • but = కానీ • because = ఎందుకంటే • so = కాబట్టి • or = లేదా.",
+        phrases:["cj_1","cj_2","cj_3","cj_4","cj_5"], speak:"cj_4", quiz:[
+        { p:"Fill in: 'Speak loudly ___ everyone at the back can hear.'", h:"ఫలితాన్ని తెలిపే సరైన పదం ఏది?", o:["but","so","or"], c:1, e:"Use 'so' to show the result or purpose.", te:"ఫలితం/లక్ష్యం చూపడానికి 'so' వాడాలి." },
+        { p:"Fill in: 'Your answer is close, ___ check the final step.'", h:"వ్యతిరేకత చూపే సరైన పదం ఏది?", o:["because","and","but"], c:2, e:"Use 'but' to contrast praise with a gentle correction.", te:"రెండు విభిన్న భావాలను కలపడానికి 'but' వాడాలి." }
+      ]},
+      { id:"day_18", day:18, track:"grammar", title:"Conjunctions II: although, if, until, before", te:"సంయోజకాలు 2 — ఉన్నతమైన వివరణలు", sub:"Sound fluent & confident in every explanation", min:6, xp:50,
+        tip:"Important: Never use 'although' AND 'but' in the same sentence! Say 'Although it is hard, we can do it.'",
+        tipTe:"ముఖ్యం: ఒకే వాక్యంలో 'although' మరియు 'but' రెండూ కలిపి వాడకూడదు!",
+        phrases:["cj_6","cj_7","cj_8"], speak:"cj_6", quiz:[
+        { p:"Pick the grammatically correct sentence:", h:"వ్యాకరణపరంగా సరైన వాక్యాన్ని ఎంచుకోండి:", o:["Although the question looks long, but it is easy.","Although the question looks long, it is actually easy.","But the question looks long, although easy."], c:1, e:"Never pair 'although' with 'but' — choose one!", te:"'Although' తో ఎప్పుడూ 'but' కలపకూడదు." },
+        { p:"Fill in: '___ you finish early, please check your spelling.'", h:"షరతు తెలిపే సరైన పదం ఏది?", o:["If","Until","But"], c:0, e:"Use 'If' to introduce a condition.", te:"షరతు (condition) చెప్పడానికి 'If' వాడాలి." }
+      ]}
+    ];
+
+    const ROLEPLAYS = [
+      { id:"rp_late", title:"The Late Student", te:"ఆలస్యంగా వచ్చిన విద్యార్థి", setting:"Morning 1st period • Class 7", xp:35, turns:[
+        { name:"Karthik", role:"Student • Class 7", line:"Excuse me, ma'am. May I come in? I am sorry I am late today.", te:"క్షమించండి మేడమ్. నేను లోపలికి రావచ్చా? ఈరోజు ఆలస్యమైనందుకు క్షమించండి.", opts:[
+          { t:"Come in, Karthik. Why are you late today?", te:"లోపలికి రా కార్తీక్. ఈరోజు ఎందుకు ఆలస్యమైంది?", lbl:"Calm & Ideal", s:3, fb:"Correct grammar ('Why are you late?') and a calm tone.", fbTe:"అద్భుతం! వ్యాకరణం సరైనది, స్వరం ప్రశాంతంగా ఉంది." },
+          { t:"Why you came late today? Tell me fast!", te:"నువ్వు ఎందుకు లేట్‌గా వచ్చావు? త్వరగా చెప్పు!", lbl:"Grammar Issue", s:1, fb:"Use 'Why are you late?' instead of 'Why you came'.", fbTe:"'Why you came' అనకూడదు. 'Why are you late?' అనాలి." },
+          { t:"Okay, come inside and sit.", te:"సరే, లోపలికి వచ్చి కూర్చో.", lbl:"Too Brief", s:2, fb:"Polite enough, though checking gently builds habits.", fbTe:"బాగుంది, కారణం అడిగితే మరింత మేలు." }
+        ]},
+        { name:"Karthik", role:"Student • Class 7", line:"The school bus broke down near the main road, ma'am.", te:"మెయిన్ రోడ్డు దగ్గర స్కూల్ బస్సు ఆగిపోయింది మేడమ్.", opts:[
+          { t:"I understand. Please take your seat quietly and open your textbook to page twenty.", te:"నాకు అర్థమైంది. నిశ్శబ్దంగా కూర్చుని 20వ పేజీ తెరవండి.", lbl:"Warm & Clear", s:3, fb:"Empathy + smooth transition back into class!", fbTe:"చాలా బాగుంది! అర్థం చేసుకుని పాఠంలోకి తీసుకొచ్చారు." },
+          { t:"Sit down and open page number twenty fastly.", te:"కూర్చోని పేజీ నెంబర్ 20 త్వరగా తెరువు.", lbl:"Needs Polish", s:1, fb:"Avoid 'fastly' and drop 'number' before a page number.", fbTe:"'Fastly' సరైనది కాదు. 'quickly' మరియు 'to page twenty' వాడండి." },
+          { t:"Alright, don't let it happen again.", te:"సరే, మళ్ళీ అలా జరగకుండా చూసుకో.", lbl:"Slightly Stern", s:2, fb:"Good grammar, though a bus breakdown wasn't his fault.", fbTe:"బస్సు ఆగిపోవడం విద్యార్థి తప్పు కాదు కదా!" }
+        ]}
+      ]},
+      { id:"rp_noisy", title:"Managing a Noisy Class", te:"అల్లరి చేస్తున్న తరగతి", setting:"After lunch break • Class 5", xp:35, turns:[
+        { name:"Class 5", role:"Excited students chatting", line:"Teacher, Ravi took my pencil! No, she pushed me first!", te:"టీచర్, రవి నా పెన్సిల్ తీసుకున్నాడు! లేదు, తనే నన్ను నెట్టింది!", opts:[
+          { t:"May I have your attention, please? Let's settle down and take three deep breaths.", te:"దయచేసి ఇటు దృష్టి పెడతారా? స్థిరంగా కూర్చుని మూడుసార్లు ఊపిరి పీల్చుకుందాం.", lbl:"Calm Leader", s:3, fb:"Firm, polite, and calms excited children fast.", fbTe:"పిల్లలను మర్యాదగా, వేగంగా శాంతపరిచే వాక్యం!" },
+          { t:"Keep pin drop silence! Don't make sound!", te:"నిశ్శబ్దంగా ఉండండి! శబ్దం చేయకండి!", lbl:"Harsh / Dated", s:1, fb:"Replace 'pin drop silence' with 'Please settle down.'", fbTe:"'Pin drop silence' బదులు 'Please settle down' వాడండి." },
+          { t:"Quiet please, everyone sit down.", te:"నిశ్శబ్దంగా ఉండండి, అందరూ కూర్చోండి.", lbl:"Good", s:2, fb:"Clear and polite.", fbTe:"స్పష్టంగా, మర్యాదగా ఉంది." }
+        ]},
+        { name:"Ananya & Ravi", role:"Students • Class 5", line:"Sorry, teacher. We will listen now.", te:"క్షమించండి టీచర్. మేము ఇప్పుడు వింటాము.", opts:[
+          { t:"Thank you! Please return the pencil, and let's start our story together.", te:"ధన్యవాదాలు! పెన్సిల్ తిరిగి ఇచ్చేయ్, కథను మొదలుపెడదాం.", lbl:"Encouraging", s:3, fb:"Acknowledged apology & avoided 'return back'.", fbTe:"చాలా బాగుంది! 'return back' తప్పును తప్పించుకున్నారు." },
+          { t:"Return back the pencil immediately.", te:"పెన్సిల్ వెంటనే తిరిగి ఇచ్చేయ్.", lbl:"Redundant Word", s:1, fb:"Drop 'back' after 'return'.", fbTe:"'Return' తర్వాత 'back' అవసరం లేదు." },
+          { t:"Good. Now eyes on the board.", te:"మంచిది. ఇప్పుడు బోర్డ్ వైపు చూడండి.", lbl:"Direct & Clear", s:2, fb:"Great phrase! Adding 'Thank you' warms it up.", fbTe:"'Eyes on the board' మంచి వాక్యం!" }
+        ]}
+      ]},
+      { id:"rp_doubt", title:"Helping a Confused Student", te:"సందేహం అడుగుతున్న విద్యార్థి", setting:"Math period • Class 8", xp:40, turns:[
+        { name:"Sravani", role:"Student • Class 8", line:"Sir, I am having one doubt in this equation. I didn't understand step two.", te:"సర్, ఈ సమీకరణంలో నాకు ఒక సందేహం ఉంది. రెండవ స్టెప్ అర్థం కాలేదు.", opts:[
+          { t:"Thank you for asking, Sravani! Let me explain step two one more time for everyone.", te:"అడిగినందుకు ధన్యవాదాలు శ్రావణి! అందరి కోసం రెండవ స్టెప్‌ని మరోసారి వివరిస్తాను.", lbl:"Supportive", s:3, fb:"Praising questions builds a fearless learning room.", fbTe:"ప్రశ్న అడిగినందుకు అభినందిస్తే మిగతా పిల్లలకు ధైర్యం వస్తుంది." },
+          { t:"Again doubt? I already told this two times!", te:"మళ్ళీ సందేహమా? రెండుసార్లు చెప్పాను!", lbl:"Discouraging", s:1, fb:"This discourages shy learners from asking again.", fbTe:"ఇలా అంటే పిల్లలు మళ్ళీ అడగడానికి భయపడతారు." },
+          { t:"Okay, look at the board carefully.", te:"సరే, బోర్డ్ వైపు జాగ్రత్తగా చూడు.", lbl:"Neutral", s:2, fb:"Helpful — adding warmth makes it shine.", fbTe:"సరే, కొద్దిగా ప్రోత్సాహం కలిపితే బాగుంటుంది." }
+        ]},
+        { name:"Sravani", role:"Student • Class 8", line:"Oh! Now I understand why the sign changed to minus.", te:"ఓహ్! ఇప్పుడు గుర్తు మైనస్‌గా ఎందుకు మారిందో అర్థమైంది.", opts:[
+          { t:"Great job! Do you have any other questions, or would you like to try the next problem?", te:"శభాష్! ఇంకా ఏమైనా ప్రశ్నలు ఉన్నాయా?", lbl:"Master Teacher", s:3, fb:"Uses 'any other questions' naturally!", fbTe:"సహజంగా 'questions' వాడి ఆత్మవిశ్వాసం పెంచారు." },
+          { t:"Any doubts? Clear or not?", te:"ఇంకేమైనా సందేహాలా? అర్థమైందా లేదా?", lbl:"Can Improve", s:1, fb:"Prefer 'Do you have any other questions?'", fbTe:"పూర్తి వాక్యంగా అడిగితే బాగుంటుంది." },
+          { t:"Good. Now solve the next one.", te:"మంచిది. ఇప్పుడు తర్వాతది చెయ్యి.", lbl:"Clear", s:2, fb:"Direct and keeps momentum.", fbTe:"స్పష్టంగా ఉంది." }
+        ]}
+      ]},
+      { id:"rp_ptm", title:"Parent-Teacher Meeting", te:"తల్లిదండ్రుల సమావేశం", setting:"PTM Saturday • Class 6", xp:40, turns:[
+        { name:"Mrs. Lakshmi", role:"Parent of Sai", line:"Good morning, teacher. I am worried because Sai got low marks in English.", te:"శుభోదయం టీచర్. సాయికి ఇంగ్లీషులో తక్కువ మార్కులు వచ్చినందుకు ఆందోళనగా ఉంది.", opts:[
+          { t:"Welcome! Thank you for coming. Sai is very polite, and with a little daily reading at home, he will improve quickly.", te:"స్వాగతం! సాయి చాలా మర్యాదగా ఉంటాడు, రోజువారీ చదువుతో త్వరగా మెరుగుపడతాడు.", lbl:"Empathetic", s:3, fb:"Warm welcome, genuine praise first, hopeful plan next!", fbTe:"తల్లిదండ్రులతో మాట్లాడాల్సిన అత్యుత్తమ శైలి ఇది!" },
+          { t:"Yes, he is very weak in studies and never listens.", te:"అవును, అతను చదువులో వెనుకబడ్డాడు.", lbl:"Too Negative", s:1, fb:"Always start with a positive observation.", fbTe:"ముందు మంచి లక్షణం చెప్పి, తర్వాత సలహా ఇవ్వాలి." },
+          { t:"Don't worry, he needs more practice in English.", te:"ఆందోళన పడకండి, ఇంకొంచెం సాధన కావాలి.", lbl:"Kind", s:2, fb:"Reassuring — add a specific daily tip!", fbTe:"మంచి మాటలు. ఒక సలహా కూడా ఇస్తే మేలు." }
+        ]},
+        { name:"Mrs. Lakshmi", role:"Parent of Sai", line:"What can I do at home to help him?", te:"ఇంట్లో నేను ఏమి చేయగలను?", opts:[
+          { t:"Please encourage him to read aloud for fifteen minutes each evening, and sign his diary daily.", te:"ప్రతిరోజూ 15 నిమిషాలు బిగ్గరగా చదివేలా ప్రోత్సహించి, డైరీపై సంతకం చేయండి.", lbl:"Actionable", s:3, fb:"Concrete, doable, collaborative!", fbTe:"చాలా స్పష్టమైన మరియు ఆచరణాత్మక సలహా!" },
+          { t:"Make him study today morning and yesterday night properly.", te:"అతనిని బాగా చదివించండి.", lbl:"Time-word Error", s:1, fb:"Use 'this morning' / 'last night'.", fbTe:"'today morning' బదులు 'this morning' అనాలి." },
+          { t:"Just help him finish his homework.", te:"హోమ్‌వర్క్ పూర్తి చేయడానికి సహాయం చేయండి.", lbl:"Simple", s:2, fb:"Good start — add reading time too.", fbTe:"చదవడం కూడా జతచేస్తే మరింత మేలు." }
+        ]}
+      ]},
+      { id:"rp_shy", title:"Encouraging a Shy Student", te:"సిగ్గుపడే విద్యార్థిని ప్రోత్సహించడం", setting:"English reading • Class 3", xp:35, turns:[
+        { name:"Meera", role:"Shy Student • Class 3", line:"Teacher... I am scared to read aloud. What if I make a mistake?", te:"టీచర్... బిగ్గరగా చదవడానికి భయంగా ఉంది.", opts:[
+          { t:"Don't be afraid to make mistakes, Meera. That's how we learn! Take your time.", te:"తప్పులు చేయడానికి భయపడకు మీరా. అలానే నేర్చుకుంటాం!", lbl:"Heartwarming", s:3, fb:"Creates a safe, joyful classroom!", fbTe:"పిల్లలలో భయం పోగొట్టే అందమైన మాటలు." },
+          { t:"Why scared? Just read fast!", te:"ఎందుకు భయం? త్వరగా చదువు!", lbl:"Rushed", s:1, fb:"Rushing increases anxiety.", fbTe:"త్వరపెడితే భయం పెరుగుతుంది." },
+          { t:"Try reading just one sentence softly.", te:"ఒకే ఒక్క వాక్యం నెమ్మదిగా చదువు.", lbl:"Gentle Step", s:2, fb:"Smart scaffolding step!", fbTe:"చిన్న అడుగుతో మొదలుపెట్టడం మంచి ఆలోచన." }
+        ]}
+      ]},
+      { id:"rp_attendance", title:"Attendance & Unwell Student", te:"హాజరు & అనారోగ్య విద్యార్థి", setting:"Morning roll call • Class 4", xp:35, turns:[
+        { name:"Rohan", role:"Student • Class 4", line:"Teacher, I have a slight headache and I feel dizzy.", te:"టీచర్, నాకు తలనొప్పిగా ఉంది, తల తిరుగుతోంది.", opts:[
+          { t:"Oh dear, are you feeling unwell? Please drink some water and let's inform the school nurse.", te:"అయ్యో, ఒంట్లో బాగోలేదా? నీళ్ళు తాగు, నర్సుకు తెలియజేద్దాం.", lbl:"Caring & Safe", s:3, fb:"Compassionate and responsible!", fbTe:"దయగల, బాధ్యతాయుతమైన ప్రతిస్పందన!" },
+          { t:"Sit down quietly and finish writing notes.", te:"నిశ్శబ్దంగా కూర్చుని నోట్స్ రాయ్.", lbl:"Needs Care", s:1, fb:"Health always comes before classwork.", fbTe:"ఆరోగ్యమే మొదటి ప్రాధాన్యత!" },
+          { t:"Rest your head on the desk for a moment.", te:"కాసేపు బెంచీపై విశ్రాంతి తీసుకో.", lbl:"Okay Short-term", s:2, fb:"Also notify the nurse if dizziness stays.", fbTe:"సమస్య కొనసాగితే నర్సుకు తెలియజేయండి." }
+        ]}
+      ]}
+    ];
+
+    const MISTAKES = [
+      { id:"m_doubt", kw:["doubt","doubts","having doubt","one doubt"], bad:"Do you have any doubts? / I am having a doubt.", good:"Do you have any questions?", pol:"Is there anything you would like me to clarify?", te:"మీకు ఏవైనా ప్రశ్నలు ఉన్నాయా?", enTip:"Use 'question' instead of 'doubt', and 'have' instead of 'am having'.", teTip:"'doubt' బదులు 'question', 'am having' బదులు 'have' వాడాలి." },
+      { id:"m_repeat", kw:["repeat again","repeat it again","tell again","say again"], bad:"Repeat it again.", good:"Please repeat that.", pol:"Could you please say that one more time?", te:"దయచేసి దానిని మరోసారి చెప్పండి.", enTip:"'Repeat' already means 'say again' — drop 'again'.", teTip:"'Repeat' అంటేనే మళ్ళీ చెప్పడం. 'again' అవసరం లేదు." },
+      { id:"m_silence", kw:["pin drop","keep silence","maintain silence","dont make noise","make sound"], bad:"Keep pin drop silence! / Don't make sound.", good:"Please settle down and listen quietly.", pol:"May I have your attention, please?", te:"దయచేసి స్థిరంగా కూర్చుని నిశ్శబ్దంగా వినండి.", enTip:"'Keep silence' sounds harsh. Use warm phrases like 'settle down'.", teTip:"'Keep silence' కఠినంగా ఉంటుంది. 'Please settle down' మర్యాదగా ఉంటుంది." },
+      { id:"m_didnt", kw:["didn't came","didnt came","didn't went","didn't completed","didn't wrote","didn't you came","didnt you came"], bad:"Why didn't you came yesterday?", good:"Why didn't you come yesterday?", pol:"We missed you yesterday! Was everything okay?", te:"నువ్వు నిన్న ఎందుకు రాలేదు?", enTip:"After 'didn't', always use the base verb (come, go, write, complete).", teTip:"'didn't' తర్వాత ఎప్పుడూ క్రియ మొదటి రూపం మాత్రమే వాడాలి." },
+      { id:"m_late", kw:["why you late","why you came late","why late"], bad:"Why you came late today?", good:"Why are you late today?", pol:"May I know why you're late today?", te:"ఈరోజు నువ్వు ఎందుకు ఆలస్యంగా వచ్చావు?", enTip:"Place helping verb 'are' before 'you' in questions.", teTip:"ఇంగ్లీష్ ప్రశ్నల్లో 'you' కంటే ముందు 'are' ఉంచాలి." },
+      { id:"m_page", kw:["open page number","open the page number","page number"], bad:"Open page number 10.", good:"Please open your textbook to page ten.", pol:"Let's turn to page ten in our textbooks.", te:"దయచేసి మీ పుస్తకంలో 10వ పేజీ తెరవండి.", enTip:"Drop 'number' and say 'to page ...'.", teTip:"పేజీ చెప్పేటప్పుడు 'number' అవసరం లేదు — 'to page ten' అని చెప్పాలి." },
+      { id:"m_hand", kw:["lift your hand","put hand","raise hand up","hands up"], bad:"Lift your hand up if you know.", good:"Raise your hand if you know the answer.", pol:"Please raise your hand before speaking.", te:"మీకు సమాధానం తెలిస్తే చేయి ఎత్తండి.", enTip:"Use 'raise your hand' (no 'up' needed).", teTip:"'lift your hand' బదులు 'raise your hand' వాడండి." },
+      { id:"m_return", kw:["return back","revert back","come back again","reply back"], bad:"Return back the books tomorrow.", good:"Please return the books tomorrow.", pol:"Kindly bring the books back by tomorrow.", te:"దయచేసి రేపు పుస్తకాలు తిరిగి ఇవ్వండి.", enTip:"'Return' already means 'give back'.", teTip:"'Return' తర్వాత 'back' వాడకూడదు." },
+      { id:"m_explain", kw:["explain me","tell to me","say me"], bad:"Please explain me this.", good:"Please explain this to me.", pol:"Could you explain that concept to the class?", te:"దయచేసి దీనిని నాకు వివరించండి.", enTip:"Always use 'to' before the person with 'explain'.", teTip:"'explain' తర్వాత 'me' ముందు 'to' వాడాలి." },
+      { id:"m_discuss", kw:["discuss about","discussing about"], bad:"Today we will discuss about water cycle.", good:"Today we will discuss the water cycle.", pol:"Let's explore the water cycle together today.", te:"ఈరోజు మనం నీటి చక్రం గురించి చర్చిద్దాం.", enTip:"Never add 'about' after 'discuss'.", teTip:"'discuss' తర్వాత 'about' వాడకూడదు." },
+      { id:"m_fastly", kw:["do fast","write fastly","fastly","come fastly"], bad:"Write fastly! / Do fast.", good:"Please write quickly.", pol:"Let's try to finish this in the next five minutes.", te:"దయచేసి త్వరగా రాయండి.", enTip:"'Fastly' isn't standard English. Use 'quickly' or 'fast'.", teTip:"'Fastly' సరైన పదం కాదు — 'quickly' లేదా 'fast' వాడాలి." },
+      { id:"m_time", kw:["today morning","today evening","yesterday night"], bad:"Yesterday night I checked your papers.", good:"Last night, I checked your papers.", pol:"I reviewed your answer sheets yesterday evening.", te:"నిన్న రాత్రి నేను మీ పేపర్లు చూశాను.", enTip:"Say 'this morning' and 'last night'.", teTip:"'today morning' → 'this morning', 'yesterday night' → 'last night'." },
+      { id:"m_till", kw:["give till","submit till","come till","till friday","till monday","till tomorrow","till evening"], bad:"Submit your homework till Friday.", good:"Please submit your homework by Friday.", pol:"Assignments are due by Friday morning.", te:"దయచేసి శుక్రవారంలోగా మీ హోమ్‌వర్క్ సమర్పించండి.", enTip:"Use 'by' (not 'till') for deadlines.", teTip:"గడువు చెప్పడానికి 'till' కాదు, 'by' వాడాలి." },
+      { id:"m_washroom", kw:["washroom","restroom","toilet","pass urine","nature call"], bad:"Can I go to toilet?", good:"May I go to the washroom, please?", pol:"Sure, please come back quickly.", te:"నేను వాష్‌రూమ్‌కు వెళ్ళవచ్చా?", enTip:"'Washroom' with 'May I...?' sounds polite in school.", teTip:"పాఠశాలలో 'May I go to the washroom?' మర్యాదగా ఉంటుంది." },
+      { id:"m_oneof", kw:["one of my student","one of the boy","one of the girl"], bad:"He is one of my best student.", good:"He is one of my best students.", pol:"He is among the most hardworking students in class.", te:"అతను నా ఉత్తమ విద్యార్థులలో ఒకడు.", enTip:"After 'one of', use the plural noun (students).", teTip:"'one of' తర్వాత బహువచనం (students) వాడాలి." },
+      { id:"m_listen", kw:["listen me","hearing me","hear me"], bad:"Listen me carefully.", good:"Please listen to me carefully.", pol:"Could you please give me your attention?", te:"దయచేసి నా మాట జాగ్రత్తగా వినండి.", enTip:"Always add 'to' after 'listen'.", teTip:"'listen' తర్వాత 'to' తప్పనిసరి." },
+      { id:"m_neither", kw:["both didn't","both are not","both not"], bad:"Both students didn't come.", good:"Neither student came today.", pol:"Both students are absent today.", te:"ఆ ఇద్దరు విద్యార్థులు ఈరోజు రాలేదు.", enTip:"Use 'neither' instead of 'both...not'.", teTip:"'both didn't' బదులు 'Neither student came' సహజం." },
+      { id:"m_backside", kw:["back side","front side"], bad:"Look at the back side of the page.", good:"Please look at the back of the page.", pol:"Students at the back, can you see the board?", te:"దయచేసి పేజీ వెనుక వైపు చూడండి.", enTip:"Say 'the back' / 'the front' without 'side'.", teTip:"'back side' బదులు 'the back' వాడండి." },
+      { id:"m_copy", kw:["take down","write in notebook","copy down"], bad:"Take down this in your book fast.", good:"Please copy this neatly into your notebook.", pol:"Let's note this down carefully.", te:"దయచేసి దీనిని మీ నోట్‌బుక్‌లో చక్కగా రాసుకోండి.", enTip:"Use 'into your notebook' and 'neatly'.", teTip:"'into your notebook' అని చెబితే మరింత స్పష్టంగా ఉంటుంది." },
+      { id:"m_understand", kw:["understood or not","understand or not","you understand"], bad:"Understood or not?", good:"Did everyone understand that?", pol:"Is everything clear so far? Raise your hand if you'd like an example.", te:"అందరికీ అర్థమైందా?", enTip:"Warm full questions make students safe to speak up.", teTip:"పూర్తి ప్రశ్నలు అడిగితే విద్యార్థులు భయపడరు." }
+    ];
+
+    /* ── STATE & PERSISTENCE ── */
+    const STORAGE_KEY = "guruspeak_web_v1";
+    const todayKey = () => new Date().toISOString().slice(0, 10);
+    const yesterdayKey = () => {
+      const d = new Date(); d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10);
+    };
+    const defaultState = () => ({
+      xp: 0, streak: 0, lastDate: "", dailyGoal: 60, todayXp: 0,
+      completedLessons: [], completedRolePlays: [], bookmarks: [],
+      practiced: 0, showTelugu: true, accent: "en-IN", voiceGender: "female", voiceName: "",
+      useAiVoice: true, aiVoiceName: "Kore", slowRate: 0.68,
+      geminiApiKey: "", geminiModel: "gemini-2.5-flash"
+    });
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const s = Object.assign(defaultState(), JSON.parse(raw));
+        if (s.lastDate !== todayKey()) s.todayXp = 0;
+        if (s.lastDate !== todayKey() && s.lastDate !== yesterdayKey()) s.streak = 0;
+        return s;
+      } catch { return defaultState(); }
+    }
+    let state = loadState();
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+    }
+    function awardXp(amount) {
+      const t = todayKey();
+      if (state.lastDate === t) { state.todayXp += amount; state.streak = Math.max(1, state.streak); }
+      else if (state.lastDate === yesterdayKey()) { state.todayXp = amount; state.streak += 1; }
+      else { state.todayXp = amount; state.streak = 1; }
+      state.xp += amount;
+      state.lastDate = t;
+      saveState();
+    }
+
+    /* ── UI RUNTIME STATE ── */
+    let currentTab = "home";
+    let speakingId = null;
+    let phraseFilter = { q: "", cat: null, savedOnly: false, grade: "ALL" };
+    let activeLesson = null, lessonStage = 0, quizIdx = 0, quizSel = null, quizCorrect = 0;
+    let activeRP = null, rpTurn = 0, rpSel = null, rpScore = 0, rpDone = false;
+    let coachTab = "fix", fixInput = "", fixResult = null, fixLoading = false;
+    let chatMessages = [
+      { role:"tutor", text:"Namaskaram! I am your GuruSpeak classroom tutor. Tell me what you want to say to your students or a parent today, and I will help you sound confident and natural!", te:"నమస్కారం! మీరు తరగతిలో లేదా తల్లిదండ్రులతో ఏమి చెప్పాలనుకుంటున్నారో ఇక్కడ టైప్ చేయండి.", corr:null }
+    ];
+    let chatLoading = false;
+    let deferredInstallPrompt = null;
+    let currentRecognizer = null;
+
+    /* ── HELPERS ── */
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const jsAttr = (s) => esc(JSON.stringify(String(s ?? "")));
+    const phraseById = (id) => PHRASES.find(p => p.id === id);
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    /* ── NATURAL VOICE ENGINE (Neural-First + Optional Gemini Studio AI Voice) ── */
+    const FEMALE_HINTS = ["female","woman","neerja","heera","veena","priya","ananya","kavya","zira","aria","jenny","sonia","libby","hazel","susan","samantha","karen","moira","tessa","serena","fiona","victoria","ava","allison","joanna","salli","kendra","kimberly","ivy","natasha","michelle","clara","emma","amy","kate","nora","maya","leela","swara"];
+    const MALE_HINTS = ["male","man","ravi","prabhat","david","mark","george","daniel","ryan","guy","james","thomas","oliver","rishi","aaron","alex","fred","arthur","matthew","brian","joey","justin","eric","christopher","madhur"];
+    const NATURAL_HINTS = ["natural","neural","online","premium","enhanced","wavenet","studio","siri","google","hq"];
+    const ROBOTIC_HINTS = ["espeak","festival","pico","compact","legacy","mbrola","flite","desktop"];
+
+    const isNaturalVoice = (v) => {
+      const n = (v?.name || "").toLowerCase();
+      return NATURAL_HINTS.some(h => n.includes(h)) && !ROBOTIC_HINTS.some(h => n.includes(h));
+    };
+
+    function pickBestVoice(langPref, genderPref, preferredName = "") {
+      const voices = (window.speechSynthesis && window.speechSynthesis.getVoices()) || [];
+      if (!voices.length) return null;
+
+      if (preferredName) {
+        const exact = voices.find(v => v.name === preferredName);
+        if (exact) return exact;
+      }
+
+      const target = (langPref || "en-IN").toLowerCase();
+      const targetBase = target.slice(0, 2);
+
+      const scoreVoice = (v) => {
+        const name = (v.name || "").toLowerCase();
+        const lang = (v.lang || "").toLowerCase();
+        let score = 0;
+
+        // Language match
+        if (lang === target) score += 95;
+        else if (lang.startsWith(targetBase + "-")) score += 45;
+        else if (lang.startsWith("en")) score += 20;
+        else return -1000;
+
+        // HEAVILY favor Neural / Natural / Online voices over robotic legacy voices
+        const natural = NATURAL_HINTS.some(h => name.includes(h));
+        const robotic = ROBOTIC_HINTS.some(h => name.includes(h));
+        if (natural) score += 130;
+        if (robotic) score -= 90;
+
+        // Specific top-tier human-sounding female voices
+        if (name.includes("neerja") || name.includes("aria") || name.includes("jenny") || name.includes("sonia") || name.includes("ava")) score += 35;
+        if (name.includes("google uk english female") || name.includes("samantha") || name.includes("karen") || name.includes("moira")) score += 28;
+
+        const looksFemale = FEMALE_HINTS.some(h => name.includes(h));
+        const looksMale = MALE_HINTS.some(h => name.includes(h)) && !looksFemale;
+
+        if (genderPref === "female") {
+          if (looksFemale) score += 85;
+          else if (looksMale) score -= 80;
+        } else if (genderPref === "male") {
+          if (looksMale) score += 85;
+          else if (looksFemale) score -= 80;
+        }
+        return score;
+      };
+
+      const ranked = [...voices].map(v => ({ v, s: scoreVoice(v) })).sort((a, b) => b.s - a.s);
+      return ranked[0]?.s > -500 ? ranked[0].v : null;
+    }
+
+    // Pre-warm voices list (Chrome/Edge load them asynchronously)
+    if ("speechSynthesis" in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = () => { window.speechSynthesis.getVoices(); };
+    }
+
+    // PCM (16-bit LE mono) → playable WAV Blob for Gemini Studio AI Voice
+    function pcmBase64ToWavUrl(base64Pcm, sampleRate = 24000) {
+      const bin = atob(base64Pcm);
+      const pcmLen = bin.length;
+      const buf = new ArrayBuffer(44 + pcmLen);
+      const view = new DataView(buf);
+      const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+      writeStr(0, "RIFF");
+      view.setUint32(4, 36 + pcmLen, true);
+      writeStr(8, "WAVE");
+      writeStr(12, "fmt ");
+      view.setUint32(16, 16, true);
+      view.setUint16(20, 1, true); // PCM
+      view.setUint16(22, 1, true); // Mono
+      view.setUint32(24, sampleRate, true);
+      view.setUint32(28, sampleRate * 2, true);
+      view.setUint16(32, 2, true);
+      view.setUint16(34, 16, true);
+      writeStr(36, "data");
+      view.setUint32(40, pcmLen, true);
+      for (let i = 0; i < pcmLen; i++) view.setUint8(44 + i, bin.charCodeAt(i));
+      return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+    }
+
+    const aiAudioCache = new Map();
+    let currentAudioEl = null;
+
+    function stopAllAudio() {
+      if (currentAudioEl) {
+        try { currentAudioEl.pause(); currentAudioEl.currentTime = 0; } catch {}
+        currentAudioEl = null;
+      }
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch {}
+      }
+    }
+
+    async function speakWithGeminiTts(text, rate, key) {
+      const voice = state.aiVoiceName || "Kore";
+      const cacheKey = `${voice}|${state.accent}|${text}`;
+      let wavUrl = aiAudioCache.get(cacheKey);
+
+      if (!wavUrl) {
+        const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${encodeURIComponent(state.geminiApiKey.trim())}`;
+        const accentDesc = state.accent === "en-IN" ? "gentle Indian English" : state.accent === "en-GB" ? "warm British English" : "clear American English";
+        const prompt = `Say this naturally and warmly like a kind female school teacher speaking in ${accentDesc} to students. Pronounce "ma'am" as a single natural syllable rhyming with "ham" (/mæm/). No extra words:\n${prepareTextForTts(text)}`;
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: {
+              responseModalities: ["AUDIO"],
+              speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } }
+            }
+          })
+        });
+        if (!res.ok) throw new Error(`TTS error (${res.status})`);
+        const data = await res.json();
+        const part = data?.candidates?.[0]?.content?.parts?.[0]?.inlineData;
+        if (!part?.data) throw new Error("No audio returned");
+        const rateMatch = (part.mimeType || "").match(/rate=(\d+)/);
+        const sr = rateMatch ? parseInt(rateMatch[1], 10) : 24000;
+        wavUrl = pcmBase64ToWavUrl(part.data, sr);
+        aiAudioCache.set(cacheKey, wavUrl);
+      }
+
+      stopAllAudio();
+      const audio = new Audio(wavUrl);
+      audio.playbackRate = Math.max(0.55, Math.min(1.25, rate >= 0.99 ? 0.96 : rate));
+      audio.preservesPitch = true;
+      currentAudioEl = audio;
+      speakingId = key;
+      if (key) renderCurrent();
+      audio.onended = () => {
+        speakingId = null; currentAudioEl = null;
+        if (currentTab === "home" || currentTab === "phrases" || (currentTab === "lessons" && activeLesson)) renderCurrent();
+      };
+      audio.onerror = () => { speakingId = null; currentAudioEl = null; };
+      await audio.play();
+    }
+
+    function prepareTextForTts(text) {
+      return String(text ?? "")
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/\bMa'am\b/g, "Mam")
+        .replace(/\bma'am\b/gi, "mam")
+        .replace(/\be\.g\./gi, "for example")
+        .replace(/\betc\./gi, "and so on")
+        .replace(/\bQ&A\b/g, "Q and A")
+        .replace(/\bK[–-]12\b/g, "K to 12")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function speakWithBrowserTts(text, rate, key) {
+      if (!("speechSynthesis" in window)) {
+        toast("Audio playback isn't supported in this browser.");
+        return;
+      }
+      stopAllAudio();
+      const spoken = prepareTextForTts(text);
+      const u = new SpeechSynthesisUtterance(spoken);
+      // Warm human teacher pace (0.93x normal avoids rushed robotic cadence!)
+      const naturalRate = rate >= 0.99 ? 0.93 : rate;
+      u.rate = Math.max(0.5, Math.min(1.3, naturalRate));
+      u.lang = state.accent || "en-IN";
+      u.pitch = 1.0; // Natural pitch — never distort!
+      const match = pickBestVoice(u.lang, state.voiceGender || "female", state.voiceName || "");
+      if (match) u.voice = match;
+      speakingId = key;
+      u.onend = () => { speakingId = null; if (currentTab === "home" || currentTab === "phrases" || (currentTab === "lessons" && activeLesson)) renderCurrent(); };
+      u.onerror = () => { speakingId = null; };
+      window.speechSynthesis.speak(u);
+      if (key) renderCurrent();
+    }
+
+    function speakText(text, rate = 1.0, key = null) {
+      if (state.geminiApiKey.trim() && state.useAiVoice !== false && typeof Audio !== "undefined") {
+        speakingId = key;
+        if (key) renderCurrent();
+        speakWithGeminiTts(text, rate, key).catch(() => {
+          speakWithBrowserTts(text, rate, key);
+        });
+        return;
+      }
+      speakWithBrowserTts(text, rate, key);
+    }
+
+    /* ── SPEECH SCORER (Exact port with hyphen splitting + Levenshtein) ── */
+    function levenshtein(a, b) {
+      if (a === b) return 0;
+      if (!a.length) return b.length;
+      if (!b.length) return a.length;
+      let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+      for (let i = 1; i <= a.length; i++) {
+        const curr = [i];
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i-1] === b[j-1] ? 0 : 1;
+          curr[j] = Math.min(curr[j-1] + 1, prev[j] + 1, prev[j-1] + cost);
+        }
+        prev = curr;
+      }
+      return prev[b.length];
+    }
+    function scoreSpeech(expected, spoken) {
+      const displayWords = expected.replace(/-/g, " ").split(/\s+/).filter(Boolean);
+      const expNorm = displayWords.map(w => w.toLowerCase().replace(/[^a-z0-9']/g, "").replace(/^'+|'+$/g, ""));
+      const spNorm = spoken.toLowerCase().replace(/[^a-z0-9'\s]/g, " ").split(/\s+/).map(w => w.replace(/^'+|'+$/g, "")).filter(Boolean);
+      const used = new Set();
+      let hits = 0;
+      const words = displayWords.map((w, i) => {
+        const target = expNorm[i];
+        if (!target) return { w, ok: true };
+        const idx = spNorm.findIndex((sw, si) => {
+          if (used.has(si)) return false;
+          if (sw === target) return true;
+          const ml = Math.max(sw.length, target.length);
+          if (ml <= 2) return false;
+          const d = levenshtein(target, sw);
+          return d <= 1 || (ml >= 7 && d <= 2);
+        });
+        if (idx >= 0) { used.add(idx); hits++; return { w, ok: true }; }
+        return { w, ok: false };
+      });
+      const total = Math.max(1, expNorm.filter(Boolean).length);
+      const pct = Math.min(100, Math.round((hits / total) * 100));
+      let fbEn, fbTe;
+      if (pct >= 90) { fbEn = "Excellent! Clear and confident delivery!"; fbTe = "అద్భుతం! చాలా స్పష్టంగా మరియు ధైర్యంగా చెప్పారు!"; }
+      else if (pct >= 70) { fbEn = "Great job! Practice the red words once more."; fbTe = "చాలా బాగుంది! ఎరుపు రంగు పదాలను మరోసారి సాధన చేయండి."; }
+      else if (pct >= 40) { fbEn = "Good effort! Listen slowly once, then repeat."; fbTe = "మంచి ప్రయత్నం! ముందు నెమ్మదిగా విని ఆ తర్వాత మళ్ళీ చెప్పండి."; }
+      else { fbEn = "No worries! Tap 'Slow' to hear every word clearly."; fbTe = "పరవాలేదు! స్పష్టంగా వినడానికి 'Slow' బటన్ నొక్కండి."; }
+      return { spoken, pct, words, fbEn, fbTe };
+    }
+
+    /* ── OFFLINE + GEMINI AI COACH ── */
+    function analyzeOffline(input) {
+      const cleaned = input.trim().toLowerCase();
+      let matched = MISTAKES.find(r => r.kw.some(k => cleaned.includes(k)));
+      if (!matched) {
+        if ((cleaned.includes("didn't") || cleaned.includes("didnt")) && ["came","went","completed","wrote","slept","ate"].some(v => cleaned.includes(v))) {
+          matched = MISTAKES.find(r => r.id === "m_didnt");
+        } else if (cleaned.includes("submit") && cleaned.includes("till")) {
+          matched = MISTAKES.find(r => r.id === "m_till");
+        }
+      }
+      if (matched) {
+        return { original: input.trim(), corrected: matched.good, polite: matched.pol, enTip: matched.enTip, teExp: `${matched.teTip}\nఅర్థం: ${matched.te}`, isAi: false };
+      }
+      let polished = input.trim();
+      polished = polished.charAt(0).toUpperCase() + polished.slice(1);
+      if (!/[.?!]$/.test(polished)) polished += ".";
+      const needsPolite = !/\b(please|could|would|let's)\b/i.test(cleaned);
+      const corrected = needsPolite ? "Please " + polished.charAt(0).toLowerCase() + polished.slice(1) : polished;
+      const polite = polished.endsWith("?")
+        ? "Could you please " + polished.slice(0, -1).charAt(0).toLowerCase() + polished.slice(1, -1) + "?"
+        : "Let's make sure to " + polished.slice(0, -1).charAt(0).toLowerCase() + polished.slice(1);
+      return {
+        original: input.trim(), corrected, polite,
+        enTip: "Offline check: Adding warm openers like 'Please', 'Could you', or 'Let's' makes classroom English friendlier. Add a Gemini API key in Settings for live AI feedback!",
+        teExp: "ఆఫ్‌లైన్ మోడ్: పూర్తి వ్యాకరణ వివరణ కోసం Settings లో Gemini API key జోడించండి. 'Please' లేదా 'Let's' తో మొదలుపెడితే వాక్యం మరింత మర్యాదగా ఉంటుంది.",
+        isAi: false
+      };
+    }
+
+    async function callGemini(systemInstruction, userPrompt) {
+      const model = (state.geminiModel || "gemini-2.5-flash").trim();
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(state.geminiApiKey.trim())}`;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemInstruction }] },
+          contents: [{ parts: [{ text: userPrompt }] }],
+          generationConfig: { temperature: 0.5, maxOutputTokens: 500 }
+        })
+      });
+      if (!res.ok) throw new Error(`API error (${res.status})`);
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+      if (!text) throw new Error("Empty response");
+      return text;
+    }
+    const stripFences = (s) => s.trim().replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "").trim();
+
+    /* ── SHARED RENDERERS ── */
+    function renderPhraseCard(p, keyPrefix = "") {
+      const isSaved = state.bookmarks.includes(p.id);
+      const isSpk = speakingId === (keyPrefix + p.id);
+      const cat = CATEGORIES[p.cat];
+      return `
+        <div class="card ${isSpk ? "speaking" : ""}">
+          <div class="phrase-top">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <span class="tag tag-teal">${esc(cat.short)}</span>
+              <span class="tag tag-gray">Grades ${esc(p.grade === "ALL" ? "K–12" : p.grade)}</span>
+            </div>
+            <button class="icon-btn" style="width:34px;height:34px;border:none;color:${isSaved ? "var(--marigold)" : "var(--muted)"}" onclick="GS.toggleBookmark('${p.id}')" aria-label="Bookmark">
+              ${isSaved ? ICONS.bookmarkFill : ICONS.bookmark}
+            </button>
+          </div>
+          <div class="phrase-en">${esc(p.en)}</div>
+          <div class="phrase-stress">${esc(p.st)}</div>
+          ${state.showTelugu ? `
+            <div class="te-box">
+              <div class="te-meaning te">${esc(p.te)}</div>
+              <div class="te-pron te">ఉచ్చారణ: ${esc(p.pr)}</div>
+            </div>` : ""}
+          ${p.av ? `<div class="avoid-box">${esc(p.av)}</div>` : ""}
+          <div class="action-row">
+            <button class="pill-btn pill-teal" onclick="GS.listen('${p.id}', 1, '${keyPrefix + p.id}')">${ICONS.speaker}<span>${isSpk ? "Playing" : "Listen"}</span></button>
+            <button class="pill-btn pill-neutral" onclick="GS.listen('${p.id}', ${state.slowRate}, '${keyPrefix + p.id}')">${ICONS.slow}<span>Slow</span></button>
+            <button class="pill-btn pill-warm" onclick="GS.openSpeak('${p.id}')">${ICONS.mic}<span>Speak</span></button>
+          </div>
+        </div>`;
+    }
+
+    /* ── SCREEN: HOME ── */
+    function renderHome() {
+      const doy = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+      const potd = PHRASES[doy % PHRASES.length];
+      const nextLesson = LESSONS.find(l => !state.completedLessons.includes(l.id)) || LESSONS[0];
+      const pct = Math.min(100, Math.round((state.todayXp / Math.max(1, state.dailyGoal)) * 100));
+      const el = document.getElementById("screen-home");
+      el.innerHTML = `
+        <div class="install-banner ${deferredInstallPrompt ? "show" : ""}" id="install-banner">
+          <div>
+            <div style="font-weight:700;font-size:14px;color:var(--indigo);">Install GuruSpeak on this device</div>
+            <div style="font-size:12px;color:var(--muted);">Launch offline like a native app anytime</div>
+          </div>
+          <button class="install-btn" onclick="GS.installApp()">Install App</button>
+        </div>
+
+        <div class="header-row">
+          <div>
+            <div class="eyebrow">GuruSpeak • గురు స్పీక్</div>
+            <h1 class="page-title">Namaskaram, Teacher!</h1>
+            ${state.showTelugu ? `<p class="muted te">మీ తరగతి గది కోసం ప్రతిరోజూ కొద్దిగా ఇంగ్లీష్ సాధన</p>` : ""}
+          </div>
+          <div class="header-actions">
+            <button class="toggle-pill ${state.showTelugu ? "on" : ""}" onclick="GS.toggleTelugu()">${state.showTelugu ? "తెలుగు ON" : "తెలుగు OFF"}</button>
+            <button class="icon-btn" onclick="GS.openSettings()" aria-label="Settings">${ICONS.settings}</button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <div style="font-size:13px;opacity:0.86;font-weight:600;">Today's Goal</div>
+              <div class="hero-xp">${state.todayXp} / ${state.dailyGoal} XP</div>
+            </div>
+            <div class="streak-badge"><span style="color:#FFCA80;display:flex;">${ICONS.flame}</span> ${state.streak} day${state.streak === 1 ? "" : "s"}</div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <div class="hero-stats">
+            <span>Lessons: ${state.completedLessons.length}/${LESSONS.length}</span>
+            <span>Role-Plays: ${state.completedRolePlays.length}/${ROLEPLAYS.length}</span>
+            <span>Spoken: ${state.practiced}</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="stat-tile warm">
+            <div class="stat-icon" style="color:var(--marigold);">${ICONS.trophy}</div>
+            <div><div class="stat-val">${state.xp}</div><div class="stat-lbl">Total XP</div></div>
+          </div>
+          <div class="stat-tile indigo">
+            <div class="stat-icon" style="color:var(--indigo);">${ICONS.bookmarkFill}</div>
+            <div><div class="stat-val">${state.bookmarks.length}</div><div class="stat-lbl">Saved Phrases</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px;background:linear-gradient(135deg,#FFF6EB 0%,#FDEBD9 100%);border:1.5px solid rgba(217,107,39,0.3);">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <span class="tag" style="background:var(--marigold);color:#fff;">BEST WAY TO LEARN FAST</span>
+            <span style="font-size:12px;font-weight:700;color:var(--marigold);">15 min / day</span>
+          </div>
+          <div style="font-size:16px;font-weight:800;color:var(--ink);">Fast-Track Formula: Tenses → Questions → Conjunctions</div>
+          ${state.showTelugu ? `<div class="te" style="font-size:13.5px;color:#4A2006;margin-top:4px;"><strong>వేగంగా నేర్చుకోవడానికి ఉత్తమ మార్గం:</strong> రోజూ కేవలం 15 నిమిషాలు — (1) కాలాలు (Tenses), (2) ప్రశ్నించే కళ, (3) సంయోజకాలు (Conjunctions) నేర్చుకుని, <strong>female voice</strong> లో విని బిగ్గరగా చెప్పండి!</div>` : `<div class="muted" style="margin-top:4px;">Listen to our clear <strong>female voice</strong> (Slow → Normal), speak aloud with the mic, and finish one Grammar class every day — this is the fastest proven path to fluent classroom English!</div>`}
+          <div class="action-row" style="margin-top:10px;">
+            <button class="pill-btn" style="background:var(--marigold);color:#fff;" onclick="GS.openLessonFromHome('day_11')">${ICONS.play}<span>Start Tenses (Day 11)</span></button>
+            <button class="pill-btn pill-teal" onclick="GS.goTab('lessons')"><span>All ${LESSONS.length} Classes</span></button>
+          </div>
+        </div>
+
+        <h2 class="section-title" style="color:var(--marigold);">Phrase of the Day • నేటి వాక్యం</h2>
+        ${renderPhraseCard(potd, "potd_")}
+
+        <h2 class="section-title">Start Practicing • సాధన మొదలుపెట్టండి</h2>
+        <div class="grid-2">
+          <button class="quick-tile" onclick="GS.goTab('lessons')">
+            <div class="quick-icon" style="background:var(--teal-soft);color:var(--teal);">${ICONS.lesson}</div>
+            <div class="quick-title">Day ${nextLesson.day} Lesson</div>
+            <div class="quick-sub">${esc(nextLesson.title)}</div>
+          </button>
+          <button class="quick-tile" onclick="GS.goTab('roleplay')">
+            <div class="quick-icon" style="background:var(--marigold-soft);color:var(--marigold);">${ICONS.roleplay}</div>
+            <div class="quick-title">Role-Play</div>
+            <div class="quick-sub">6 real K–12 scenes</div>
+          </button>
+          <button class="quick-tile" onclick="GS.goTab('coach')">
+            <div class="quick-icon" style="background:var(--indigo-soft);color:var(--indigo);">${ICONS.sparkle}</div>
+            <div class="quick-title">AI Coach</div>
+            <div class="quick-sub">${state.geminiApiKey ? "Gemini Live active" : "Fix Tenglish offline"}</div>
+          </button>
+          <button class="quick-tile" onclick="GS.goCategory(null)">
+            <div class="quick-icon" style="background:#E7F2E9;color:#1F7A4A;">${ICONS.book}</div>
+            <div class="quick-title">Phrasebook</div>
+            <div class="quick-sub">${PHRASES.length} teacher phrases</div>
+          </button>
+        </div>
+
+        <h2 class="section-title">Browse by Classroom Situation</h2>
+        <div class="h-scroll">
+          ${Object.values(CATEGORIES).map(c => `
+            <button class="cat-card" onclick="GS.goCategory('${c.key}')">
+              <div class="cat-name">${esc(c.short)}</div>
+              ${state.showTelugu ? `<div class="cat-te te">${esc(c.te)}</div>` : ""}
+              <div class="cat-count">${PHRASES.filter(p => p.cat === c.key).length} phrases</div>
+            </button>`).join("")}
+        </div>`;
+    }
+
+    /* ── SCREEN: PHRASES ── */
+    function renderPhrases() {
+      const q = phraseFilter.q.trim().toLowerCase();
+      const list = PHRASES.filter(p => {
+        if (phraseFilter.cat && p.cat !== phraseFilter.cat) return false;
+        if (phraseFilter.savedOnly && !state.bookmarks.includes(p.id)) return false;
+        if (phraseFilter.grade !== "ALL" && p.grade !== "ALL" && p.grade !== phraseFilter.grade) return false;
+        if (q) {
+          const hay = (p.en + " " + p.te + " " + (p.av || "") + " " + CATEGORIES[p.cat].title).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const el = document.getElementById("screen-phrases");
+      el.innerHTML = `
+        <h1 class="page-title">Classroom Phrasebook</h1>
+        ${state.showTelugu ? `<p class="muted te">తరగతి గది వాక్యాలు • ${list.length} phrases</p>` : `<p class="muted">${list.length} phrases</p>`}
+        <div class="search-wrap">
+          ${ICONS.search}
+          <input type="text" id="phrase-search" class="search-input" value="${esc(phraseFilter.q)}" placeholder="Search English, Telugu, or situation..." />
+        </div>
+        <div class="h-scroll">
+          <button class="chip ${!phraseFilter.cat && !phraseFilter.savedOnly ? "active" : ""}" onclick="GS.setPhraseCat(null, false)">All</button>
+          <button class="chip ${phraseFilter.savedOnly ? "active" : ""}" onclick="GS.setPhraseCat(null, true)">Saved (${state.bookmarks.length})</button>
+          ${Object.values(CATEGORIES).map(c => `
+            <button class="chip ${phraseFilter.cat === c.key && !phraseFilter.savedOnly ? "active" : ""}" onclick="GS.setPhraseCat('${c.key}', false)">${esc(c.short)}</button>`).join("")}
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;margin:8px 0 12px;flex-wrap:wrap;">
+          <span class="muted" style="font-size:12px;font-weight:700;">Grades:</span>
+          ${["ALL","1–5","6–12"].map(g => `<button class="chip ${phraseFilter.grade === g ? "active" : ""}" style="padding:4px 11px;font-size:12px;" onclick="GS.setGrade('${g}')">${g === "ALL" ? "K–12" : g}</button>`).join("")}
+        </div>
+        <div id="phrases-results">
+          ${list.length ? list.map(p => renderPhraseCard(p)).join("") : `<div class="empty-state"><strong>No matching phrases found</strong><br/><span style="font-size:13px;">${phraseFilter.savedOnly ? "Tap the bookmark icon on any phrase to save it here." : "Try a different keyword or grade filter."}</span></div>`}
+        </div>`;
+
+      const inp = document.getElementById("phrase-search");
+      inp.addEventListener("input", (e) => {
+        phraseFilter.q = e.target.value;
+        const pos = e.target.selectionStart;
+        renderPhrases();
+        const next = document.getElementById("phrase-search");
+        if (next) { next.focus(); try { next.setSelectionRange(pos, pos); } catch {} }
+      });
+    }
+
+    /* ── SCREEN: LESSONS ── */
+    function renderLessons() {
+      const el = document.getElementById("screen-lessons");
+      if (activeLesson) {
+        const l = activeLesson;
+        const barPct = lessonStage === 0 ? 35 : lessonStage === 1 ? 45 + (quizIdx + 1) / l.quiz.length * 45 : 100;
+        let body = "";
+        if (lessonStage === 0) {
+          body = `
+            <p class="muted" style="margin-bottom:6px;">${esc(l.sub)}</p>
+            ${l.tip ? `
+              <div class="feedback-box indigo" style="margin-top:6px;">
+                <strong style="color:var(--indigo);">Key Formula • ముఖ్య సూత్రం</strong>
+                <div style="margin-top:4px;font-weight:600;">${esc(l.tip)}</div>
+                ${state.showTelugu && l.tipTe ? `<div class="te" style="margin-top:4px;color:var(--ink);">${esc(l.tipTe)}</div>` : ""}
+              </div>` : ""}
+            ${state.showTelugu ? `<p class="te" style="font-size:13px;color:var(--teal);margin-bottom:12px;">ప్రతి వాక్యాన్ని female voice లో విని, 'Speak' బటన్‌తో బిగ్గరగా సాధన చేయండి.</p>` : ""}
+            ${l.phrases.map(id => renderPhraseCard(phraseById(id), "ls_")).join("")}
+            <div style="margin-top:16px;"><button class="primary-btn" onclick="GS.lessonNextStage()">Continue to Quick Quiz</button></div>`;
+        } else if (lessonStage === 1) {
+          const q = l.quiz[quizIdx];
+          const answered = quizSel !== null;
+          const isOk = quizSel === q.c;
+          body = `
+            <div class="card">
+              <div style="font-size:18px;font-weight:700;">${esc(q.p)}</div>
+              ${state.showTelugu ? `<div class="te" style="font-size:13.5px;color:var(--teal);margin-top:6px;">${esc(q.h)}</div>` : ""}
+            </div>
+            <div style="margin-top:14px;">
+              ${q.o.map((opt, idx) => {
+                let cls = "";
+                if (answered) {
+                  if (idx === q.c) cls = "opt-correct";
+                  else if (idx === quizSel) cls = "opt-wrong";
+                }
+                return `<button class="option-card ${cls}" ${answered ? "disabled" : ""} onclick="GS.answerQuiz(${idx})">${esc(opt)}</button>`;
+              }).join("")}
+            </div>
+            ${answered ? `
+              <div class="feedback-box ${isOk ? "good" : "warm"}">
+                <strong style="color:${isOk ? "var(--success)" : "var(--marigold)"};">${isOk ? "Correct! • శభాష్!" : "Almost! Look at the best choice:"}</strong>
+                <div style="margin-top:4px;">${esc(q.e)}</div>
+                ${state.showTelugu ? `<div class="te muted" style="margin-top:4px;">${esc(q.te)}</div>` : ""}
+              </div>` : ""}
+            <button class="primary-btn" ${answered ? "" : "disabled"} onclick="GS.nextQuiz()">${quizIdx + 1 < l.quiz.length ? "Next Question" : "Finish Lesson"}</button>`;
+        } else {
+          const sp = phraseById(l.speak);
+          body = `
+            <div class="celebration">
+              <div class="big-icon" style="background:var(--success-soft);color:var(--success);">${ICONS.trophyLg}</div>
+              <h2 class="page-title">Wonderful Job!</h2>
+              ${state.showTelugu ? `<p class="te" style="color:var(--teal);margin-top:4px;">అద్భుతం! ఈరోజు పాఠం పూర్తి చేశారు.</p>` : ""}
+              <p style="font-weight:700;color:var(--marigold);margin:12px 0 18px;">Quiz Score: ${quizCorrect} / ${l.quiz.length} &nbsp;•&nbsp; +${l.xp} XP</p>
+              ${sp ? `
+                <div class="card" style="text-align:center;margin-bottom:20px;">
+                  <div class="muted" style="font-size:12px;font-weight:700;">Bonus: Say today's key phrase aloud</div>
+                  <div style="font-size:16px;font-weight:700;margin:8px 0 12px;">"${esc(sp.en)}"</div>
+                  <button class="pill-btn pill-warm" onclick="GS.openSpeak('${sp.id}')">${ICONS.mic}<span>Practice Speaking</span></button>
+                </div>` : ""}
+              <button class="primary-btn" onclick="GS.finishLesson()">Collect XP &amp; Continue</button>
+            </div>`;
+        }
+        el.innerHTML = `
+          <div class="runner-header">
+            <button class="icon-btn" onclick="GS.closeLesson()" aria-label="Back">${ICONS.back}</button>
+            <div>
+              <div style="font-weight:700;font-size:16px;">Day ${l.day}: ${esc(l.title)}</div>
+              <div style="font-size:12px;color:var(--teal);font-weight:600;">${lessonStage === 0 ? "Step 1 of 2 • Learn & Speak" : lessonStage === 1 ? `Step 2 of 2 • Quick Quiz (${quizIdx+1}/${l.quiz.length})` : "Lesson Complete!"}</div>
+            </div>
+          </div>
+          <div class="progress-track teal"><div class="progress-fill" style="width:${barPct}%"></div></div>
+          <div style="margin-top:12px;">${body}</div>`;
+        return;
+      }
+
+      const done = state.completedLessons.length;
+      const coreLessons = LESSONS.filter(l => !l.track);
+      const grammarLessons = LESSONS.filter(l => l.track === "grammar");
+      const renderLessonCard = (l) => {
+        const isDone = state.completedLessons.includes(l.id);
+        return `
+          <button class="list-card ${isDone ? "done" : ""}" onclick="GS.openLesson('${l.id}')">
+            <div class="circle-badge" style="background:${isDone ? "var(--success-soft)" : (l.track === "grammar" ? "var(--indigo-soft)" : "var(--teal-soft)")};color:${isDone ? "var(--success)" : (l.track === "grammar" ? "var(--indigo)" : "var(--teal)")};">
+              ${isDone ? ICONS.check : l.day}
+            </div>
+            <div class="list-body">
+              <div class="list-title">Day ${l.day}: ${esc(l.title)}</div>
+              ${state.showTelugu ? `<div class="list-te te">${esc(l.te)}</div>` : ""}
+              <div class="list-meta">${l.min} min • +${l.xp} XP • ${l.quiz.length} quiz${l.quiz.length === 1 ? "" : "zes"}</div>
+            </div>
+            <span class="tag" style="background:${isDone ? "var(--surface-alt)" : "var(--marigold-soft)"};color:${isDone ? "var(--muted)" : "var(--marigold)"};padding:6px 12px;border-radius:999px;">${isDone ? "Review" : "Start"}</span>
+          </button>`;
+      };
+      el.innerHTML = `
+        <h1 class="page-title">Classes &amp; Daily Lessons</h1>
+        <p class="muted te">${state.showTelugu ? "రోజువారీ తరగతులు • " : ""}${done}/${LESSONS.length} completed</p>
+        <div class="progress-track teal"><div class="progress-fill" style="width:${Math.round(done/LESSONS.length*100)}%"></div></div>
+
+        <div class="feedback-box warm" style="margin:12px 0 14px;border:1px solid rgba(217,107,39,0.28);">
+          <strong style="color:var(--marigold);">Why this is the fastest way to learn • వేగంగా నేర్చుకోవడానికి ఉత్తమ మార్గం</strong>
+          <div style="font-size:13.5px;margin-top:4px;">
+            1. Learn <strong>Tenses → Questioning → Conjunctions</strong> to build any sentence naturally.<br/>
+            2. Listen slowly in our <strong>female voice</strong>, then repeat aloud with the mic.<br/>
+            3. Practice <strong>15 minutes daily</strong> — real speaking beats memorizing!
+          </div>
+          ${state.showTelugu ? `<div class="te" style="font-size:13px;color:#4A2006;margin-top:4px;">రోజూ 15 నిమిషాలు Tenses, ప్రశ్నలు, సంయోజకాలు విని బిగ్గరగా మాట్లాడటం ఇంగ్లీష్ త్వరగా నేర్చుకోవడానికి అత్యుత్తమ మార్గం!</div>` : ""}
+        </div>
+
+        <h2 class="section-title" style="color:var(--indigo);margin-top:8px;">Fast-Track Grammar Classes • Tenses, Questions &amp; Conjunctions (${grammarLessons.length})</h2>
+        <div>${grammarLessons.map(renderLessonCard).join("")}</div>
+
+        <h2 class="section-title">Classroom Skills • Days 1–10 (${coreLessons.length})</h2>
+        <div>${coreLessons.map(renderLessonCard).join("")}</div>`;
+    }
+
+    /* ── SCREEN: ROLE-PLAY ── */
+    function renderRolePlay() {
+      const el = document.getElementById("screen-roleplay");
+      if (activeRP) {
+        const s = activeRP;
+        const maxScore = s.turns.length * 3;
+        if (rpDone) {
+          el.innerHTML = `
+            <div class="runner-header">
+              <button class="icon-btn" onclick="GS.closeRP()" aria-label="Back">${ICONS.back}</button>
+              <div style="font-weight:700;font-size:16px;">${esc(s.title)}</div>
+            </div>
+            <div class="celebration">
+              <div class="big-icon" style="background:var(--marigold-soft);color:var(--marigold);">${ICONS.trophyLg}</div>
+              <h2 class="page-title">${rpScore >= maxScore ? "Outstanding Teacher Tone!" : "Great Classroom Practice!"}</h2>
+              ${state.showTelugu ? `<p class="te" style="color:var(--teal);margin-top:4px;">చాలా బాగా నిర్వహించారు! మీ ఆత్మవిశ్వాసం పెరుగుతోంది.</p>` : ""}
+              <p style="font-weight:700;color:var(--marigold);margin:14px 0 22px;">Score: ${rpScore} / ${maxScore} &nbsp;•&nbsp; +${s.xp} XP</p>
+              <button class="primary-btn" onclick="GS.finishRP()">Finish &amp; Save Progress</button>
+            </div>`;
+          return;
+        }
+        const t = s.turns[rpTurn];
+        const locked = rpSel !== null;
+        const chosen = locked ? t.opts[rpSel] : null;
+        el.innerHTML = `
+          <div class="runner-header">
+            <button class="icon-btn" onclick="GS.closeRP()" aria-label="Back">${ICONS.back}</button>
+            <div>
+              <div style="font-weight:700;font-size:16px;">${esc(s.title)}</div>
+              <div style="font-size:12px;color:var(--marigold);font-weight:600;">Turn ${rpTurn+1} of ${s.turns.length} • ${esc(s.setting)}</div>
+            </div>
+          </div>
+          <div class="progress-track warm"><div class="progress-fill" style="width:${Math.round((rpTurn+0.3)/s.turns.length*100)}%"></div></div>
+
+          <div class="card" style="background:var(--indigo-soft);border-color:rgba(59,79,158,0.25);margin:12px 0 18px;">
+            <div style="font-size:12.5px;font-weight:700;color:var(--indigo);">${esc(t.name)} • ${esc(t.role)}</div>
+            <div style="font-size:18px;font-weight:700;color:var(--ink);margin-top:6px;">"${esc(t.line)}"</div>
+            ${state.showTelugu ? `<div class="te muted" style="margin-top:6px;">${esc(t.te)}</div>` : ""}
+            <div class="action-row">
+              <button class="pill-btn" style="background:#fff;color:var(--indigo);" onclick="GS.speakRaw(${jsAttr(t.line)}, 1)">${ICONS.speaker}<span>Hear Line</span></button>
+              <button class="pill-btn" style="background:rgba(255,255,255,0.75);color:var(--ink);" onclick="GS.speakRaw(${jsAttr(t.line)}, ${state.slowRate})">${ICONS.slow}<span>Slow</span></button>
+            </div>
+          </div>
+
+          <div style="font-weight:700;font-size:15.5px;">How will you respond as the teacher?</div>
+          ${state.showTelugu ? `<div class="te muted" style="margin-bottom:10px;">ఉపాధ్యాయుడిగా మీరు ఎలా స్పందిస్తారు?</div>` : `<div style="height:10px;"></div>`}
+
+          ${t.opts.map((opt, idx) => {
+            let cls = "";
+            if (locked) {
+              if (idx === rpSel) cls = opt.s === 3 ? "opt-correct" : opt.s === 2 ? "opt-warn" : "opt-wrong";
+              else if (opt.s === 3) cls = "opt-hint";
+            }
+            const tagCls = opt.s === 3 ? "background:var(--success);color:#fff;" : opt.s === 2 ? "background:var(--warning);color:#fff;" : "background:var(--error);color:#fff;";
+            return `
+              <button class="option-card ${cls}" ${locked ? "disabled" : ""} onclick="GS.pickRP(${idx})">
+                ${locked ? `<span class="tag" style="${tagCls}margin-bottom:6px;">${esc(opt.lbl)}</span><br/>` : ""}
+                <div style="font-weight:600;">${esc(opt.t)}</div>
+                ${state.showTelugu ? `<div class="te muted" style="font-size:13px;margin-top:4px;">${esc(opt.te)}</div>` : ""}
+              </button>`;
+          }).join("")}
+
+          ${chosen ? `
+            <div class="feedback-box teal">
+              <strong style="color:var(--teal);">Coach Feedback</strong>
+              <div style="margin-top:4px;">${esc(chosen.fb)}</div>
+              ${state.showTelugu ? `<div class="te" style="color:var(--teal);margin-top:4px;">${esc(chosen.fbTe)}</div>` : ""}
+            </div>` : ""}
+          <button class="primary-btn" ${locked ? "" : "disabled"} onclick="GS.nextRP()">${rpTurn + 1 < s.turns.length ? "Next Turn" : "View Score"}</button>`;
+        return;
+      }
+
+      el.innerHTML = `
+        <h1 class="page-title">Classroom Role-Play</h1>
+        <p class="muted te" style="margin-bottom:14px;">${state.showTelugu ? "నిజమైన తరగతి గది సంభాషణలు • " : ""}Practice polite responses</p>
+        ${ROLEPLAYS.map(s => {
+          const isDone = state.completedRolePlays.includes(s.id);
+          return `
+            <button class="list-card ${isDone ? "done" : ""}" onclick="GS.openRP('${s.id}')">
+              <div class="circle-badge" style="background:${isDone ? "var(--success-soft)" : "var(--marigold-soft)"};color:${isDone ? "var(--success)" : "var(--marigold)"};">
+                ${isDone ? ICONS.check : ICONS.roleplay}
+              </div>
+              <div class="list-body">
+                <div class="list-title">${esc(s.title)}</div>
+                ${state.showTelugu ? `<div class="list-te te">${esc(s.te)}</div>` : ""}
+                <div class="list-meta">${esc(s.setting)} • ${s.turns.length} turn${s.turns.length === 1 ? "" : "s"} • +${s.xp} XP</div>
+              </div>
+              <span style="color:var(--marigold);display:flex;">${ICONS.play}</span>
+            </button>`;
+        }).join("")}`;
+    }
+
+    /* ── SCREEN: AI COACH ── */
+    function renderCoach() {
+      const aiOn = Boolean(state.geminiApiKey.trim());
+      const el = document.getElementById("screen-coach");
+      const examples = [
+        "Why you didn't came yesterday?",
+        "Keep pin drop silence!",
+        "Are you having any doubts?",
+        "Open page number 42.",
+        "Repeat it again.",
+        "Submit homework till Friday."
+      ];
+
+      let inner = "";
+      if (coachTab === "fix") {
+        inner = `
+          <div class="field-group" style="margin-top:0;">
+            <label class="field-label" for="fix-input">Type or speak your classroom sentence</label>
+            <div style="display:flex;gap:8px;align-items:flex-start;">
+              <textarea id="fix-input" rows="2" placeholder='e.g., "Why you came late today?"'>${esc(fixInput)}</textarea>
+              <button class="icon-btn" style="flex-shrink:0;color:var(--marigold);" onclick="GS.voiceToFix()" title="Speak sentence" aria-label="Speak sentence">${ICONS.mic}</button>
+            </div>
+          </div>
+          <button class="primary-btn" ${fixLoading ? "disabled" : ""} onclick="GS.runFix()">
+            ${ICONS.sparkle}<span>${fixLoading ? "Checking..." : "Check & Improve Sentence"}</span>
+          </button>
+
+          ${fixResult ? `
+            <div class="card" style="margin-top:14px;border:1.5px solid rgba(15,92,92,0.45);">
+              <span class="tag ${fixResult.isAi ? "tag-indigo" : "tag-teal"}">${fixResult.isAi ? "Gemini AI Suggestion" : "Offline Classroom Coach"}</span>
+              <div style="font-size:12.5px;font-weight:700;color:var(--success);margin-top:10px;">Natural Classroom English:</div>
+              <div style="font-size:18px;font-weight:700;margin-top:2px;">${esc(fixResult.corrected)}</div>
+              <div class="action-row">
+                <button class="pill-btn pill-teal" onclick="GS.speakRaw(${jsAttr(fixResult.corrected)}, 1)">${ICONS.speaker}<span>Listen</span></button>
+                <button class="pill-btn pill-neutral" onclick="GS.speakRaw(${jsAttr(fixResult.corrected)}, ${state.slowRate})">${ICONS.slow}<span>Slow</span></button>
+              </div>
+              <div style="font-size:12.5px;font-weight:700;color:var(--marigold);margin-top:12px;">Even Warmer / Politer:</div>
+              <div style="font-size:15px;font-weight:600;">${esc(fixResult.polite)}</div>
+              <p class="muted" style="margin-top:8px;">${esc(fixResult.enTip)}</p>
+              ${state.showTelugu && fixResult.teExp ? `<div class="te-box te" style="white-space:pre-line;font-size:13.5px;">${esc(fixResult.teExp)}</div>` : ""}
+            </div>` : ""}
+
+          <h3 class="section-title">Try Common Teacher Mistakes</h3>
+          <div class="h-scroll">
+            ${examples.map(ex => `<button class="chip warm" onclick="GS.quickFix(${jsAttr(ex)})">${esc(ex)}</button>`).join("")}
+          </div>
+
+          <h3 class="section-title">Quick Cheat Sheet (${MISTAKES.length} common fixes)</h3>
+          ${MISTAKES.map(r => `
+            <button class="cheat-card" onclick="GS.quickFix(${jsAttr(r.bad.split("/")[0].trim())})">
+              <div style="font-size:12px;color:var(--error);font-weight:600;">Avoid: ${esc(r.bad)}</div>
+              <div style="font-size:14.5px;color:var(--success);font-weight:700;margin-top:2px;">Say: ${esc(r.good)}</div>
+              ${state.showTelugu ? `<div class="te muted" style="font-size:12.5px;margin-top:2px;">${esc(r.te)}</div>` : ""}
+            </button>`).join("")}`;
+      } else {
+        inner = `
+          <div class="chat-list" id="chat-list">
+            ${chatMessages.map(m => `
+              <div class="bubble ${m.role}">
+                <div>${esc(m.text).replace(/\n/g, "<br/>")}</div>
+                ${m.role === "tutor" && m.corr ? `<div style="margin-top:6px;"><span class="tag tag-green">Better: "${esc(m.corr)}"</span></div>` : ""}
+                ${m.role === "tutor" && state.showTelugu && m.te ? `<div class="te muted" style="font-size:12.5px;margin-top:6px;white-space:pre-line;">${esc(m.te)}</div>` : ""}
+                ${m.role === "tutor" ? `<div style="margin-top:8px;"><button class="pill-btn pill-teal" style="flex:0;padding:5px 11px;font-size:12px;" onclick="GS.speakRaw(${jsAttr(m.text)}, 1)">${ICONS.speaker}<span>Listen</span></button></div>` : ""}
+              </div>`).join("")}
+            ${chatLoading ? `<div class="bubble tutor muted">Thinking...</div>` : ""}
+          </div>
+          <div class="chat-composer">
+            <input type="text" id="chat-input" placeholder="Practice a classroom reply..." />
+            <button class="send-btn" ${chatLoading ? "disabled" : ""} onclick="GS.sendChat()" aria-label="Send">${ICONS.send}</button>
+          </div>`;
+      }
+
+      el.innerHTML = `
+        <div class="header-row" style="margin-bottom:8px;">
+          <div>
+            <h1 class="page-title">AI English Coach</h1>
+            <p class="muted" style="color:${aiOn ? "var(--success)" : "var(--muted)"};">${aiOn ? "Gemini AI connected • Live Telugu coach" : "Offline Coach • 20 Telugu→English fixes"}</p>
+          </div>
+          <button class="toggle-pill ${aiOn ? "on" : ""}" style="${aiOn ? "" : "background:var(--indigo-soft);color:var(--indigo);"}" onclick="GS.openSettings()">${aiOn ? "AI Live" : "Add Key"}</button>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn ${coachTab === "fix" ? "active" : ""}" onclick="GS.setCoachTab('fix')">Fix My Sentence</button>
+          <button class="tab-btn ${coachTab === "chat" ? "active" : ""}" onclick="GS.setCoachTab('chat')">Tutor Chat</button>
+        </div>
+        ${inner}`;
+
+      const fixEl = document.getElementById("fix-input");
+      if (fixEl) fixEl.addEventListener("input", (e) => { fixInput = e.target.value; });
+      const chatEl = document.getElementById("chat-input");
+      if (chatEl) chatEl.addEventListener("keydown", (e) => { if (e.key === "Enter") GS.sendChat(); });
+      const chatList = document.getElementById("chat-list");
+      if (chatList) chatList.scrollTop = chatList.scrollHeight;
+    }
+
+    /* ── SPEAKING PRACTICE MODAL ── */
+    let speakState = { phrase: null, listening: false, heard: "", err: "", result: null };
+    function renderSpeakModal() {
+      const p = speakState.phrase;
+      if (!p) return;
+      const body = document.getElementById("speak-modal-body");
+      const r = speakState.result;
+      const srSupported = Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+      body.innerHTML = `
+        <div class="modal-head">
+          <div style="font-weight:700;color:var(--teal);font-size:14px;">Listen &amp; Repeat • విని చెప్పండి</div>
+          <button class="icon-btn" style="width:34px;height:34px;border:none;" onclick="GS.closeSpeak()" aria-label="Close">${ICONS.close}</button>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:21px;font-weight:800;line-height:1.35;">${esc(p.en)}</div>
+          ${state.showTelugu ? `<div class="te muted" style="margin-top:8px;">${esc(p.pr)}</div><div class="te muted" style="font-size:13px;">${esc(p.te)}</div>` : ""}
+          <div class="action-row" style="justify-content:center;margin-top:14px;">
+            <button class="pill-btn pill-teal" style="flex:0;" onclick="GS.speakRaw(${jsAttr(p.en)}, 1)">${ICONS.speaker}<span>Listen Normal</span></button>
+            <button class="pill-btn pill-neutral" style="flex:0;" onclick="GS.speakRaw(${jsAttr(p.en)}, ${state.slowRate})">${ICONS.slow}<span>Listen Slow</span></button>
+          </div>
+          <button class="mic-circle ${speakState.listening ? "listening" : ""}" onclick="GS.toggleSpeakMic()" aria-label="Speak">
+            ${speakState.listening ? ICONS.close : ICONS.micLg}
+          </button>
+          <div class="muted" style="font-size:13.5px;color:${speakState.listening ? "var(--error)" : "var(--muted)"};">
+            ${speakState.listening ? "Listening... speak clearly now" : srSupported ? "Tap the mic and repeat the phrase" : "Voice mic not supported in this browser — type below to check!"}
+          </div>
+          ${speakState.err ? `<div class="feedback-box" style="background:var(--error-soft);color:var(--error);margin-top:10px;">${esc(speakState.err)}</div>` : ""}
+          ${r ? `
+            <div class="feedback-box ${r.pct >= 70 ? "good" : "warm"}" style="text-align:center;">
+              <div style="font-weight:800;font-size:17px;color:${r.pct >= 70 ? "var(--success)" : "var(--marigold)"};">Accuracy: ${r.pct}% &nbsp;•&nbsp; +${r.pct >= 80 ? 10 : 5} XP</div>
+              <div style="margin-top:5px;">${esc(r.fbEn)}</div>
+              ${state.showTelugu ? `<div class="te muted" style="margin-top:2px;">${esc(r.fbTe)}</div>` : ""}
+              <div class="word-chips">${r.words.map(wc => `<span class="wchip ${wc.ok ? "ok" : "miss"}">${esc(wc.w)}</span>`).join("")}</div>
+              <div class="muted" style="font-size:12px;margin-top:8px;">You said: "${esc(r.spoken)}"</div>
+            </div>` : ""}
+          ${!srSupported ? `
+            <div style="display:flex;gap:8px;margin-top:12px;">
+              <input type="text" id="manual-speak" placeholder="Type what you spoke..." />
+              <button class="pill-btn pill-warm" style="flex:0;" onclick="GS.scoreManual()">Check</button>
+            </div>` : ""}
+        </div>`;
+    }
+
+    /* ── SETTINGS MODAL ── */
+    function renderSettingsModal() {
+      const body = document.getElementById("settings-modal-body");
+      body.innerHTML = `
+        <div class="modal-head">
+          <h2 id="settings-title" style="font-size:20px;font-weight:800;">Settings • సెట్టింగ్‌లు</h2>
+          <button class="icon-btn" style="width:34px;height:34px;border:none;" onclick="GS.closeSettings()" aria-label="Close">${ICONS.close}</button>
+        </div>
+        <div class="switch-row">
+          <div>
+            <div style="font-weight:700;">Show Telugu meanings &amp; guides</div>
+            <div class="muted te" style="font-size:13px;">తెలుగు అర్థాలు &amp; ఉచ్చారణ సూచనలు</div>
+          </div>
+          <button class="toggle-pill ${state.showTelugu ? "on" : ""}" id="set-te-btn">${state.showTelugu ? "ON" : "OFF"}</button>
+        </div>
+        <div class="divider"></div>
+        <div class="field-group">
+          <label class="field-label">Voice Style (Text-to-Speech)</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            ${[["female","Female (Recommended)"],["auto","Auto"],["male","Male"]].map(([g,lbl]) =>
+              `<button class="chip ${(state.voiceGender || "female") === g ? "active" : ""}" data-gender="${g}">${lbl}</button>`
+            ).join("")}
+            <button class="pill-btn pill-teal" style="flex:0;padding:6px 12px;font-size:12px;" id="test-voice-btn">${ICONS.speaker}<span>Test</span></button>
+          </div>
+          <div class="muted" id="voice-hint" style="font-size:12px;margin-top:6px;"></div>
+          <div style="margin-top:8px;">
+            <select id="set-voice-name" style="width:100%;padding:9px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);font-family:inherit;font-size:13.5px;color:var(--ink);">
+              <option value="">Auto-pick most natural voice</option>
+            </select>
+          </div>
+          <div class="switch-row" style="margin-top:8px;">
+            <div>
+              <div style="font-weight:700;font-size:13.5px;">Studio AI Human Voice (with Gemini key)</div>
+              <div class="muted" style="font-size:12px;">Replaces robotic phone voice with warm human speech</div>
+            </div>
+            <button class="toggle-pill ${state.useAiVoice !== false ? "on" : ""}" id="set-aivoice-btn">${state.useAiVoice !== false ? "ON" : "OFF"}</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">
+            ${[["Kore","Kore (Warm)"],["Aoede","Aoede (Bright)"],["Sulafat","Sulafat (Gentle)"],["Leda","Leda (Clear)"]].map(([v,lbl]) =>
+              `<button class="chip ${(state.aiVoiceName || "Kore") === v ? "active" : ""}" style="padding:5px 10px;font-size:12px;" data-aivoice="${v}">${lbl}</button>`
+            ).join("")}
+          </div>
+          <div class="note-box" style="font-size:12px;margin-top:8px;">
+            <strong>Tip for most natural free voice:</strong> Open GuruSpeak in <strong>Microsoft Edge</strong> (built-in <em>Microsoft Neerja Natural</em> Indian female voice) or add a free Gemini API key below for studio-quality human voice on any phone.
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Voice Accent (Text-to-Speech)</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${[["en-IN","India"],["en-US","US"],["en-GB","UK"]].map(([tag,lbl]) =>
+              `<button class="chip ${state.accent === tag ? "active" : ""}" data-accent="${tag}">${lbl} (${tag})</button>`
+            ).join("")}
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Slow Audio Speed: <span id="slow-val">${state.slowRate.toFixed(2)}x</span></label>
+          <input type="range" id="set-slow" min="0.50" max="0.85" step="0.05" value="${state.slowRate}" />
+        </div>
+        <div class="field-group">
+          <label class="field-label">Daily Goal: <span id="goal-val">${state.dailyGoal} XP</span></label>
+          <input type="range" id="set-goal" min="30" max="150" step="30" value="${state.dailyGoal}" />
+        </div>
+        <div class="divider"></div>
+        <div class="field-group">
+          <label class="field-label" for="set-key">Gemini AI Tutor Key (Optional)</label>
+          <div class="muted" style="font-size:12.5px;margin-bottom:8px;">Leave blank for built-in offline grammar tips. Key stays only on this device (localStorage).</div>
+          <input type="password" id="set-key" value="${esc(state.geminiApiKey)}" placeholder="AIza..." />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="set-model">Gemini Model</label>
+          <input type="text" id="set-model" value="${esc(state.geminiModel)}" />
+        </div>
+        <button class="primary-btn" id="save-settings-btn">Save Settings</button>
+        <div class="divider"></div>
+        <div style="font-weight:700;font-size:14px;margin-bottom:8px;">Backup / Move Progress</div>
+        <div style="display:flex;gap:8px;">
+          <button class="outline-btn" onclick="GS.exportProgress()">Export JSON</button>
+          <button class="outline-btn" onclick="document.getElementById('import-file').click()">Import JSON</button>
+          <input type="file" id="import-file" accept=".json,application/json" style="display:none;" onchange="GS.importProgress(event)" />
+        </div>
+        <div style="margin-top:12px;">
+          <button class="outline-btn" style="color:var(--error);border-color:rgba(179,38,30,0.35);" onclick="GS.resetProgress()">Reset Learning Progress</button>
+        </div>
+        <div class="note-box">
+          <strong>Tip — Install Anywhere:</strong> This single HTML file works completely offline on any phone or computer. When hosted online (HTTPS), tap your browser menu → <em>Add to Home Screen / Install App</em>.
+        </div>`;
+
+      let draftTe = state.showTelugu, draftAcc = state.accent, draftGender = state.voiceGender || "female";
+      let draftVoiceName = state.voiceName || "", draftUseAiVoice = state.useAiVoice !== false, draftAiVoice = state.aiVoiceName || "Kore";
+
+      const voiceSelect = body.querySelector("#set-voice-name");
+      const populateVoices = () => {
+        const engVoices = ((window.speechSynthesis && window.speechSynthesis.getVoices()) || [])
+          .filter(v => (v.lang || "").toLowerCase().startsWith("en"))
+          .sort((a, b) => (isNaturalVoice(b) ? 1 : 0) - (isNaturalVoice(a) ? 1 : 0));
+        voiceSelect.innerHTML = `<option value="">Auto-pick most natural voice</option>` +
+          engVoices.map(v => `<option value="${esc(v.name)}" ${v.name === draftVoiceName ? "selected" : ""}>${isNaturalVoice(v) ? "★ Natural — " : ""}${esc(v.name)} (${esc(v.lang)})</option>`).join("");
+      };
+      populateVoices();
+      voiceSelect.onchange = (e) => { draftVoiceName = e.target.value; updateVoiceHint(); };
+
+      const updateVoiceHint = () => {
+        const hintEl = body.querySelector("#voice-hint");
+        if (!hintEl) return;
+        const keyPresent = Boolean((body.querySelector("#set-key")?.value || state.geminiApiKey).trim());
+        if (keyPresent && draftUseAiVoice) {
+          hintEl.textContent = `Active voice: Gemini Studio Human (${draftAiVoice}) — falls back to device voice offline.`;
+          return;
+        }
+        const picked = pickBestVoice(draftAcc, draftGender, draftVoiceName);
+        if (picked) {
+          const quality = isNaturalVoice(picked) ? "★ Natural quality" : "Basic device voice";
+          hintEl.textContent = `Active device voice: ${picked.name} (${picked.lang}) • ${quality}`;
+        } else {
+          hintEl.textContent = "Browser will use default system voice.";
+        }
+      };
+      updateVoiceHint();
+      body.querySelector("#set-te-btn").onclick = (e) => {
+        draftTe = !draftTe;
+        e.currentTarget.classList.toggle("on", draftTe);
+        e.currentTarget.textContent = draftTe ? "ON" : "OFF";
+      };
+      body.querySelector("#set-aivoice-btn").onclick = (e) => {
+        draftUseAiVoice = !draftUseAiVoice;
+        e.currentTarget.classList.toggle("on", draftUseAiVoice);
+        e.currentTarget.textContent = draftUseAiVoice ? "ON" : "OFF";
+        updateVoiceHint();
+      };
+      body.querySelectorAll("[data-aivoice]").forEach(b => {
+        b.onclick = () => {
+          draftAiVoice = b.dataset.aivoice;
+          body.querySelectorAll("[data-aivoice]").forEach(x => x.classList.toggle("active", x.dataset.aivoice === draftAiVoice));
+          updateVoiceHint();
+        };
+      });
+      body.querySelectorAll("[data-gender]").forEach(b => {
+        b.onclick = () => {
+          draftGender = b.dataset.gender;
+          draftVoiceName = "";
+          voiceSelect.value = "";
+          body.querySelectorAll("[data-gender]").forEach(x => x.classList.toggle("active", x.dataset.gender === draftGender));
+          updateVoiceHint();
+        };
+      });
+      body.querySelector("#test-voice-btn").onclick = () => {
+        const prev = { acc: state.accent, gen: state.voiceGender, vn: state.voiceName, ai: state.useAiVoice, av: state.aiVoiceName, key: state.geminiApiKey };
+        state.accent = draftAcc; state.voiceGender = draftGender; state.voiceName = draftVoiceName;
+        state.useAiVoice = draftUseAiVoice; state.aiVoiceName = draftAiVoice;
+        state.geminiApiKey = body.querySelector("#set-key").value.trim();
+        speakText("Good morning, everyone! Practicing Tenses, Questions, and Conjunctions is the best way to learn English fast.", 1.0, null);
+        state.accent = prev.acc; state.voiceGender = prev.gen; state.voiceName = prev.vn;
+        state.useAiVoice = prev.ai; state.aiVoiceName = prev.av; state.geminiApiKey = prev.key;
+      };
+      body.querySelectorAll("[data-accent]").forEach(b => {
+        b.onclick = () => {
+          draftAcc = b.dataset.accent;
+          body.querySelectorAll("[data-accent]").forEach(x => x.classList.toggle("active", x.dataset.accent === draftAcc));
+          updateVoiceHint();
+        };
+      });
+      body.querySelector("#set-slow").oninput = (e) => { body.querySelector("#slow-val").textContent = parseFloat(e.target.value).toFixed(2) + "x"; };
+      body.querySelector("#set-goal").oninput = (e) => { body.querySelector("#goal-val").textContent = e.target.value + " XP"; };
+      body.querySelector("#save-settings-btn").onclick = () => {
+        state.showTelugu = draftTe;
+        state.accent = draftAcc;
+        state.voiceGender = draftGender;
+        state.voiceName = draftVoiceName;
+        state.useAiVoice = draftUseAiVoice;
+        state.aiVoiceName = draftAiVoice;
+        state.slowRate = parseFloat(body.querySelector("#set-slow").value);
+        state.dailyGoal = parseInt(body.querySelector("#set-goal").value, 10);
+        state.geminiApiKey = body.querySelector("#set-key").value.trim();
+        state.geminiModel = body.querySelector("#set-model").value.trim() || "gemini-2.5-flash";
+        saveState();
+        GS.closeSettings();
+        renderCurrent();
+        toast("Settings saved!");
+      };
+    }
+
+    /* ── ROUTER ── */
+    function renderCurrent() {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById("screen-" + currentTab).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === currentTab));
+      if (currentTab === "home") renderHome();
+      else if (currentTab === "phrases") renderPhrases();
+      else if (currentTab === "lessons") renderLessons();
+      else if (currentTab === "roleplay") renderRolePlay();
+      else if (currentTab === "coach") renderCoach();
+    }
+
+    /* ── PUBLIC ACTIONS ── */
+    window.GS = {
+      goTab(tab) { currentTab = tab; renderCurrent(); window.scrollTo(0, 0); },
+      goCategory(cat) { phraseFilter.cat = cat; phraseFilter.savedOnly = false; currentTab = "phrases"; renderCurrent(); window.scrollTo(0, 0); },
+      toggleTelugu() { state.showTelugu = !state.showTelugu; saveState(); renderCurrent(); },
+      toggleBookmark(id) {
+        const i = state.bookmarks.indexOf(id);
+        if (i >= 0) { state.bookmarks.splice(i, 1); toast("Removed from Saved"); }
+        else { state.bookmarks.push(id); toast("Saved to Phrasebook!"); }
+        saveState(); renderCurrent();
+      },
+      listen(id, rate, key) { const p = phraseById(id); if (p) speakText(p.en, rate, key); },
+      speakRaw(text, rate) { speakText(text, rate, null); },
+      setPhraseCat(cat, saved) { phraseFilter.cat = cat; phraseFilter.savedOnly = saved; renderPhrases(); },
+      setGrade(g) { phraseFilter.grade = g; renderPhrases(); },
+
+      // Lessons
+      openLesson(id) { activeLesson = LESSONS.find(l => l.id === id); lessonStage = 0; quizIdx = 0; quizSel = null; quizCorrect = 0; renderLessons(); window.scrollTo(0,0); },
+      openLessonFromHome(id) { currentTab = "lessons"; GS.openLesson(id); renderCurrent(); },
+      closeLesson() { activeLesson = null; renderLessons(); },
+      lessonNextStage() { lessonStage = activeLesson.quiz.length ? 1 : 2; renderLessons(); window.scrollTo(0,0); },
+      answerQuiz(idx) { if (quizSel !== null) return; quizSel = idx; if (idx === activeLesson.quiz[quizIdx].c) quizCorrect++; renderLessons(); },
+      nextQuiz() { if (quizIdx + 1 < activeLesson.quiz.length) { quizIdx++; quizSel = null; } else { lessonStage = 2; } renderLessons(); window.scrollTo(0,0); },
+      finishLesson() {
+        const first = !state.completedLessons.includes(activeLesson.id);
+        if (first) state.completedLessons.push(activeLesson.id);
+        awardXp(first ? activeLesson.xp : 10);
+        toast(`+${first ? activeLesson.xp : 10} XP earned!`);
+        activeLesson = null; renderLessons(); window.scrollTo(0,0);
+      },
+
+      // Role-Play
+      openRP(id) { activeRP = ROLEPLAYS.find(r => r.id === id); rpTurn = 0; rpSel = null; rpScore = 0; rpDone = false; renderRolePlay(); window.scrollTo(0,0); },
+      closeRP() { activeRP = null; renderRolePlay(); },
+      pickRP(idx) {
+        if (rpSel !== null) return;
+        rpSel = idx;
+        const opt = activeRP.turns[rpTurn].opts[idx];
+        rpScore += opt.s;
+        speakText(opt.t, 1.0, null);
+        renderRolePlay();
+      },
+      nextRP() { if (rpTurn + 1 < activeRP.turns.length) { rpTurn++; rpSel = null; } else { rpDone = true; } renderRolePlay(); window.scrollTo(0,0); },
+      finishRP() {
+        const first = !state.completedRolePlays.includes(activeRP.id);
+        if (first) state.completedRolePlays.push(activeRP.id);
+        awardXp(first ? activeRP.xp : 10);
+        toast(`+${first ? activeRP.xp : 10} XP earned!`);
+        activeRP = null; renderRolePlay(); window.scrollTo(0,0);
+      },
+
+      // Coach
+      setCoachTab(t) { coachTab = t; renderCoach(); },
+      quickFix(text) { fixInput = text; renderCoach(); GS.runFix(); },
+      async runFix() {
+        const txt = (document.getElementById("fix-input")?.value ?? fixInput).trim();
+        if (!txt) return;
+        fixInput = txt;
+        if (!state.geminiApiKey.trim()) {
+          fixResult = analyzeOffline(txt);
+          renderCoach();
+          return;
+        }
+        fixLoading = true; renderCoach();
+        try {
+          const sys = `You are GuruSpeak, a warm spoken English coach for Telugu-speaking K-12 teachers. Respond strictly as JSON with keys: "corrected", "polite", "englishTip", "teluguExplanation" (in Telugu script). No markdown.`;
+          const raw = await callGemini(sys, `Teacher said: "${txt}"`);
+          const j = JSON.parse(stripFences(raw));
+          fixResult = { original: txt, corrected: j.corrected || txt, polite: j.polite || j.corrected || txt, enTip: j.englishTip || "", teExp: j.teluguExplanation || "", isAi: true };
+        } catch (err) {
+          fixResult = analyzeOffline(txt);
+          fixResult.enTip += ` (AI unavailable: ${err.message})`;
+        }
+        fixLoading = false; renderCoach();
+      },
+      voiceToFix() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { toast("Voice input isn't supported in this browser."); return; }
+        const rec = new SR();
+        rec.lang = state.accent || "en-IN";
+        rec.onresult = (e) => { fixInput = e.results[0][0].transcript; renderCoach(); };
+        rec.onerror = () => toast("Couldn't hear speech — try again.");
+        rec.start();
+        toast("Listening... speak your sentence");
+      },
+      async sendChat() {
+        const inp = document.getElementById("chat-input");
+        const txt = (inp?.value || "").trim();
+        if (!txt || chatLoading) return;
+        inp.value = "";
+        chatMessages.push({ role:"user", text: txt });
+        chatLoading = true; renderCoach();
+        if (!state.geminiApiKey.trim()) {
+          const off = analyzeOffline(txt);
+          chatMessages.push({
+            role:"tutor",
+            text:`Good practice! In the classroom, you can say:\n"${off.corrected}"\n\nTry answering: "How would you encourage a shy student to read aloud?"`,
+            corr: off.corrected.toLowerCase() === txt.toLowerCase() ? null : off.corrected,
+            te: off.teExp
+          });
+          chatLoading = false; renderCoach(); return;
+        }
+        try {
+          const sys = `You are GuruSpeak AI Tutor helping a Telugu-speaking K-12 teacher practice spoken classroom English. Keep replies 2-4 sentences, warm and practical. Respond strictly as JSON with keys: "reply", "correction" (empty string if fine), "teluguHint" (1 sentence in Telugu script).`;
+          const ctx = chatMessages.slice(-6).map(m => `${m.role === "user" ? "Teacher" : "Tutor"}: ${m.text}`).join("\n");
+          const raw = await callGemini(sys, ctx);
+          const j = JSON.parse(stripFences(raw));
+          chatMessages.push({ role:"tutor", text: j.reply || raw, corr: j.correction || null, te: j.teluguHint || null });
+        } catch (err) {
+          const off = analyzeOffline(txt);
+          chatMessages.push({ role:"tutor", text:`Couldn't reach Gemini (${err.message}). Offline tip: "${off.corrected}"`, corr: off.corrected, te: off.teExp });
+        }
+        chatLoading = false; renderCoach();
+      },
+
+      // Speaking Practice Modal
+      openSpeak(id) {
+        speakState = { phrase: phraseById(id), listening: false, heard: "", err: "", result: null };
+        document.getElementById("speak-modal").classList.add("open");
+        renderSpeakModal();
+      },
+      closeSpeak() {
+        if (currentRecognizer) { try { currentRecognizer.abort(); } catch {} currentRecognizer = null; }
+        speakState.listening = false;
+        document.getElementById("speak-modal").classList.remove("open");
+      },
+      toggleSpeakMic() {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { speakState.err = "Speech recognition isn't supported here. Use Chrome/Edge or type below to score!"; renderSpeakModal(); return; }
+        if (speakState.listening && currentRecognizer) {
+          currentRecognizer.stop(); speakState.listening = false; renderSpeakModal(); return;
+        }
+        speakState.err = ""; speakState.listening = true; renderSpeakModal();
+        const rec = new SR();
+        currentRecognizer = rec;
+        rec.lang = state.accent || "en-IN";
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        rec.onresult = (e) => {
+          const spoken = e.results[0][0].transcript;
+          speakState.listening = false;
+          const res = scoreSpeech(speakState.phrase.en, spoken);
+          speakState.result = res;
+          state.practiced += 1;
+          awardXp(res.pct >= 80 ? 10 : 5);
+          renderSpeakModal();
+        };
+        rec.onerror = (e) => {
+          speakState.listening = false;
+          speakState.err = e.error === "not-allowed"
+            ? "Microphone permission was denied. Allow mic access in your browser."
+            : "Didn't catch that clearly. Please speak closer to the mic and try again.";
+          renderSpeakModal();
+        };
+        rec.onend = () => { if (speakState.listening) { speakState.listening = false; renderSpeakModal(); } };
+        try { rec.start(); } catch { speakState.listening = false; speakState.err = "Could not start microphone."; renderSpeakModal(); }
+      },
+      scoreManual() {
+        const val = (document.getElementById("manual-speak")?.value || "").trim();
+        if (!val) return;
+        const res = scoreSpeech(speakState.phrase.en, val);
+        speakState.result = res;
+        state.practiced += 1;
+        awardXp(res.pct >= 80 ? 10 : 5);
+        renderSpeakModal();
+      },
+
+      // Settings & Backup
+      openSettings() { document.getElementById("settings-modal").classList.add("open"); renderSettingsModal(); },
+      closeSettings() { document.getElementById("settings-modal").classList.remove("open"); },
+      exportProgress() {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "guruspeak-progress.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+        toast("Progress exported!");
+      },
+      importProgress(e) {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state = Object.assign(defaultState(), parsed);
+            saveState();
+            GS.closeSettings();
+            renderCurrent();
+            toast("Progress imported!");
+          } catch { toast("Invalid backup JSON file."); }
+        };
+        reader.readAsText(file);
+      },
+      resetProgress() {
+        if (!confirm("Reset all XP, streaks, bookmarks, and completed lessons?")) return;
+        const keep = { showTelugu: state.showTelugu, accent: state.accent, slowRate: state.slowRate, geminiApiKey: state.geminiApiKey, geminiModel: state.geminiModel };
+        state = Object.assign(defaultState(), keep);
+        saveState(); GS.closeSettings(); renderCurrent(); toast("Progress reset.");
+      },
+      async installApp() {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        renderHome();
+      }
+    };
+
+    /* ── BOOTSTRAP ── */
+    document.querySelectorAll("[data-icon]").forEach(el => { el.innerHTML = ICONS[el.dataset.icon] || ""; });
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => GS.goTab(btn.dataset.tab));
+    });
+    document.querySelectorAll(".modal-backdrop").forEach(bd => {
+      bd.addEventListener("click", (e) => {
+        if (e.target === bd) {
+          if (bd.id === "speak-modal") GS.closeSpeak();
+          else GS.closeSettings();
+        }
+      });
+    });
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      if (currentTab === "home") renderHome();
+    });
+
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+
+    renderCurrent();
+  })();
+  </script>
+</body>
+</html>
